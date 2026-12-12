@@ -26,5 +26,44 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 
+# resized orbit-hero photos, made by scripts/generateStaticData.ts
+/public/orbit/
+
 # licensed fonts — the license doesn't allow sharing them in a public repo
 /public/fonts/ABCAreal*
+
+
+# personal Claude Code overrides
+.claude/settings.local.json
+
+# >>> wavefoundry runtime (managed by render_platform_surfaces.py — edits here are overwritten) >>>
+# Wavefoundry runtime state files (host-local — never commit)
+.wavefoundry/dashboard-server.json
+.wavefoundry/upgrade-in-progress.json
+.wavefoundry/guard-overrides.json
+
+# Wavefoundry runtime lock files (host-local process/test locks — never commit)
+.wavefoundry/**/*.lock
+.wavefoundry/locks/
+
+# Wavefoundry runtime logs (upgrade, index build, dashboard)
+.wavefoundry/logs/
+
+# Wavefoundry semantic index (binary + per-machine — never commit)
+.wavefoundry/index/
+.wavefoundry/framework/index/
+
+# Wavefoundry runtime caches, including the Python bytecode cache (per-machine; never commit)
+.wavefoundry/cache/
+
+# Wavefoundry disposable work (local review aids and scratch — never commit)
+.wavefoundry/work/
+
+# Wavefoundry upgrade recovery assets (generated locally — never commit)
+.wavefoundry/upgrade-assets/
+.wavefoundry/framework.rollback-*/
+.wavefoundry/framework/BRIDGE-ROLLBACK.json
+
+# Wavefoundry framework pack archives (tracked source lives under .wavefoundry/framework/; do not commit zip drops)
+/wavefoundry-*.zip
+# <<< wavefoundry runtime <<<

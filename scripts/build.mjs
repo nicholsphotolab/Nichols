@@ -5,8 +5,12 @@
 //   3. render() every route from routeMeta.ts and write each as its own
 //      out/<route>/index.html — the same outcome as Next's
 //      generateStaticParams + static export, so film-stock/video-category
-//      pages still ship real static HTML for SEO
+//      pages still ship real static HTML for SEO. A route flagged `solidNav`
+//      also gets data-nav-scrolled="true" on its <html> tag.
 //   4. write out/404.html, out/sitemap.xml, out/robots.txt
+// (Before step 1, the Vite plugin in vite.config.ts runs
+// scripts/generateStaticData.ts, which also makes the resized orbit photos
+// with sharp.)
 import { build } from "vite";
 import fs from "node:fs";
 import path from "node:path";
@@ -16,10 +20,23 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_DIR = path.join(ROOT, "out");
 const SSR_TMP = path.join(ROOT, ".vite-ssr-tmp");
 
-function writePage(template, outDir, routePath, html, head) {
-  const page = template
-    .replace("<!--app-head-->", head)
-    .replace("<!--app-html-->", html);
+// Fills the template for one page. Function replacers, so a "$" in the markup
+// is never read as a replacement pattern. solidNav adds the nav attribute to
+// the <html> start tag (see routeMeta.ts).
+function fillTemplate(template, { html, head, solidNav }) {
+  let page = template
+    .replace("<!--app-head-->", () => head)
+    .replace("<!--app-html-->", () => html);
+  if (solidNav) {
+    const withAttr = page.replace(/<html(\s[^>]*)?>/, (_m, attrs = "") => `<html${attrs} data-nav-scrolled="true">`);
+    if (withAttr === page) throw new Error("build: no <html> start tag in the template to mark solidNav on");
+    page = withAttr;
+  }
+  return page;
+}
+
+function writePage(template, outDir, routePath, rendered) {
+  const page = fillTemplate(template, rendered);
   const outPath =
     routePath === "/"
       ? path.join(outDir, "index.html")
@@ -46,18 +63,14 @@ async function main() {
   const template = fs.readFileSync(path.join(OUT_DIR, "index.html"), "utf-8");
 
   for (const route of ROUTES) {
-    const { html, head } = render(route);
-    writePage(template, OUT_DIR, route, html, head);
+    writePage(template, OUT_DIR, route, render(route));
   }
 
   // Any unmatched path renders the catch-all NotFoundPage — mirrors Next
   // static export's automatic 404.html.
-  const notFound = render("/__not_found__");
   fs.writeFileSync(
     path.join(OUT_DIR, "404.html"),
-    template
-      .replace("<!--app-head-->", notFound.head)
-      .replace("<!--app-html-->", notFound.html)
+    fillTemplate(template, render("/__not_found__"))
   );
 
   const now = new Date().toISOString();

@@ -12,6 +12,7 @@ import VideoCategoryPage from "@/video/VideoCategoryPage";
 import QuotePage from "@/quote/QuotePage";
 import FaqPage from "@/faq/FaqPage";
 import PassportPage from "@/passport/PassportPage";
+import RoesTestPage from "@/roes/RoesTestPage";
 
 // Keeps <title>/<meta name="description"> correct across client-side
 // navigation. The prerendered HTML already has the right ones baked in by
@@ -54,6 +55,7 @@ export default function App() {
         <Route path="/quote" element={<QuotePage />} />
         <Route path="/faq" element={<FaqPage />} />
         <Route path="/passport" element={<PassportPage />} />
+        <Route path="/roes-test" element={<RoesTestPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </RootLayout>

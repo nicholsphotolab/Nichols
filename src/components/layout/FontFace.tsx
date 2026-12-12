@@ -3,11 +3,11 @@
 // is built here instead and rendered once, near the root — see globals.css.
 import { withBasePath } from "@/lib/basePath";
 
-const FONT_URL = withBasePath("/fonts/ABCArealVariable.ttf");
+const FONT_URL = withBasePath("/fonts/ABCArealVariable.woff2");
 
 const CSS = `@font-face {
   font-family: "ABC Areal Variable";
-  src: url("${FONT_URL}") format("truetype-variations"), url("${FONT_URL}") format("truetype");
+  src: url("${FONT_URL}") format("woff2");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;

@@ -32,8 +32,9 @@ Upload the **contents of `out/`** to the host's web root (e.g. via FTP/File Mana
 
 - Every `<Image>` (a thin wrapper in `src/components/Image.tsx`, mirroring
   next/image's `fill` behavior) just renders a plain `<img>` — there's no
-  optimizer, so source files are served as-is.
-  **Resize/compress large images before adding them to `public/`** (e.g.
+  optimizer, so source files are served as-is, except the film orbit hero's photos, which the
+  build resizes into `public/orbit/` (generated, not committed).
+  **Resize/compress other large images before adding them to `public/`** (e.g.
   `sips --resampleHeightWidthMax 1600 -s format jpeg -s formatOptions 70 in.jpg --out out.jpg`).
 
 ## Structure
@@ -58,9 +59,9 @@ src/
   home/                  # Home page
   film/, video/          # Landing page, configurator, data + pricing for each product
   faq/, passport/, quote/
-  data/generated/        # gallery + hero-slide JSON, regenerated from public/FILM/ on every dev/build start
+  data/generated/        # gallery + orbit-photo JSON (committed), regenerated from public/FILM/ on every dev/build start
 scripts/
-  generateStaticData.ts  # the build-time filesystem scans behind the film galleries
+  generateStaticData.ts  # the build-time filesystem work behind the film galleries and orbit hero (incl. sharp resizing)
   build.mjs              # client build → SSR build → prerender every route → sitemap.xml/robots.txt
 public/
   nichols-logo.svg

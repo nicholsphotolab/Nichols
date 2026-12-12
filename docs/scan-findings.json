@@ -1,0 +1,13 @@
+[
+  {
+    "id": "06b8p-sec",
+    "file": ".env.local",
+    "line": 1,
+    "line_hash": "6737899ae89c",
+    "context_hash": "6737899ae89c",
+    "rule_id": "generic-api-key",
+    "matched_text": "VITE_ROES_****",
+    "in_comment": false,
+    "status": "pending"
+  }
+]

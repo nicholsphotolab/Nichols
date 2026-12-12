@@ -1,0 +1,182 @@
+/* FilmOrbitHero.module.css
+   The film page's orbit hero (approved prototype:
+   docs/prototypes/film-orbit/index.html): FILM, its description and a pricing
+   button on paper-white, with photos circling on three rings.
+
+   Stacking inside the hero (isolated):
+     1  orbit — the frames
+     2  copy — wordmark, description, button (always above the frames)
+     3  Pause / Play control */
+
+.hero {
+  position: relative;
+  /* Full-bleed: cancel the page's top padding (--nav-clearance) and side
+     padding so the hero runs from the very top of the viewport. */
+  margin: calc(-1 * var(--nav-clearance)) calc(-1 * var(--page-pad)) 0;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background: var(--paper-white);
+  color: var(--black);
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+  display: grid; /* the column is as wide as FILM (nowrap title) */
+  justify-items: center;
+  text-align: center;
+  padding: 0 var(--page-pad);
+}
+
+.title {
+  margin: 0;
+  font-weight: 700;
+  /* Floor = the phone size at its widest (24vw at 700px = 168px), so the
+     title never shrinks when the screen grows past the phone breakpoint. */
+  font-size: clamp(168px, calc(100vw * 200 / 1440), 260px);
+  line-height: 0.85;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-box: trim-both cap alphabetic;
+}
+
+/* width: 0 + min-width takes the description out of the column's sizing, so
+   it is exactly as wide as FILM's painted letters. --ink-l / --ink-r (set by
+   the component) are the gaps between FILM's text box and its painted letters;
+   trimming them puts the description's edges on the F and the M. */
+.description {
+  margin: clamp(14px, 1.8vw, 28px) var(--ink-r, 0px) 0 var(--ink-l, 0px);
+  width: 0;
+  min-width: calc(100% - var(--ink-l, 0px) - var(--ink-r, 0px));
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  /* Fallback until the component fits the exact size to the F-to-M ink. */
+  font-size: var(--desc-size, clamp(16px, calc(100vw * 24 / 1440), 30px));
+}
+
+/* Three fixed lines. */
+.ln {
+  display: block;
+  white-space: nowrap;
+}
+
+.cta {
+  display: inline-block;
+  margin-top: clamp(20px, 2.2vw, 32px);
+  padding: 10px 20px;
+  background: var(--paper-white);
+  color: var(--black);
+  border: 1px solid var(--black);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* Same gesture as the cart chip: the outline fills in, the label flips. */
+@media (hover: hover) and (pointer: fine) {
+  .cta:hover {
+    background: var(--black);
+    color: var(--paper-white);
+  }
+}
+
+.cta:focus-visible {
+  outline: 2px solid var(--darkroom-red);
+  outline-offset: 4px;
+}
+
+.orbit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  opacity: 0; /* until the component has sized and placed it */
+  will-change: transform;
+  /* position and size come from the component */
+}
+
+.frame[data-ready="true"] {
+  opacity: 1;
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.control {
+  position: absolute;
+  z-index: 3;
+  left: var(--page-pad);
+  bottom: 20px;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--paper-white);
+  border: 1px solid var(--bw-200);
+  padding: 9px 12px;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.control:focus-visible {
+  outline: 2px solid var(--darkroom-red);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .control:hover {
+    border-color: var(--black);
+  }
+}
+
+@media (max-width: 700px) {
+  /* Phones: FILM fills most of the width, and the description is fitted to
+     its ink exactly as on desktop, so both scale together. */
+  .title {
+    font-size: 24vw;
+    line-height: 0.9;
+    letter-spacing: 0;
+  }
+
+  .description {
+    margin-top: 18px;
+    line-height: 1.25;
+    letter-spacing: 0;
+    font-size: var(--desc-size, calc(100vw * 0.026));
+  }
+
+  .control {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame {
+    will-change: auto;
+  }
+}

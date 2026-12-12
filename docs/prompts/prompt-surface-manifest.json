@@ -1,0 +1,124 @@
+{
+  "framework_revision": "1.59.0+q7yp",
+  "generated_artifacts": [
+    "docs/prompts/prompt-surface-manifest.json",
+    "docs/agents/session-handoff.md",
+    "docs/waves/",
+    "docs/waves/README.md",
+    "docs/agents/personas/",
+    "docs/agents/personas/README.md",
+    "docs/reports/"
+  ],
+  "public_prompt_surface": [
+    {
+      "doc": "docs/prompts/add-spec-to-wave.prompt.md",
+      "shortcut": "Add spec to wave"
+    },
+    {
+      "doc": "docs/prompts/author-behavior-contract.prompt.md",
+      "shortcut": "Author behavior contract"
+    },
+    {
+      "doc": "docs/prompts/close-spec.prompt.md",
+      "shortcut": "Close spec"
+    },
+    {
+      "doc": "docs/prompts/close-wave.prompt.md",
+      "shortcut": "Close wave"
+    },
+    {
+      "doc": "docs/prompts/create-wave.prompt.md",
+      "shortcut": "Create wave"
+    },
+    {
+      "doc": "docs/prompts/envision-project.prompt.md",
+      "shortcut": "Envision project"
+    },
+    {
+      "doc": "docs/prompts/evaluate-decision.prompt.md",
+      "shortcut": "Evaluate decision"
+    },
+    {
+      "doc": "docs/prompts/explain.prompt.md",
+      "shortcut": "Explain"
+    },
+    {
+      "doc": "docs/prompts/implement-spec.prompt.md",
+      "shortcut": "Implement spec"
+    },
+    {
+      "doc": "docs/prompts/implement-wave.prompt.md",
+      "shortcut": "Implement wave"
+    },
+    {
+      "doc": "docs/prompts/install-wavefoundry.prompt.md",
+      "shortcut": "Install Wavefoundry"
+    },
+    {
+      "doc": "docs/prompts/memory-review.prompt.md",
+      "shortcut": "Review memories"
+    },
+    {
+      "doc": "docs/prompts/pause-wave.prompt.md",
+      "shortcut": "Pause wave"
+    },
+    {
+      "doc": "docs/prompts/plan-arc.prompt.md",
+      "shortcut": "Plan arc"
+    },
+    {
+      "doc": "docs/prompts/plan-spec.prompt.md",
+      "shortcut": "Plan spec"
+    },
+    {
+      "doc": "docs/prompts/prepare-wave.prompt.md",
+      "shortcut": "Prepare wave"
+    },
+    {
+      "doc": "docs/prompts/refresh-techdocs.prompt.md",
+      "shortcut": "Refresh TechDocs"
+    },
+    {
+      "doc": "docs/prompts/remove-spec-from-wave.prompt.md",
+      "shortcut": "Remove spec from wave"
+    },
+    {
+      "doc": "docs/prompts/restart-dashboard.prompt.md",
+      "shortcut": "Restart dashboard"
+    },
+    {
+      "doc": "docs/prompts/review-plan.prompt.md",
+      "shortcut": "Review plan"
+    },
+    {
+      "doc": "docs/prompts/review-wave.prompt.md",
+      "shortcut": "Review wave"
+    },
+    {
+      "doc": "docs/prompts/start-dashboard.prompt.md",
+      "shortcut": "Start dashboard"
+    },
+    {
+      "doc": "docs/prompts/stop-dashboard.prompt.md",
+      "shortcut": "Stop dashboard"
+    },
+    {
+      "doc": "docs/prompts/upgrade-wavefoundry.prompt.md",
+      "shortcut": "Upgrade Wavefoundry"
+    },
+    {
+      "doc": "docs/agents/guru.md",
+      "shortcut": "Guru"
+    },
+    {
+      "doc": "docs/prompts/council-review.prompt.md",
+      "shortcut": "Council review"
+    },
+    {
+      "doc": "docs/prompts/archetype-council.prompt.md",
+      "shortcut": "Archetype Council"
+    }
+  ],
+  "schema_version": 1,
+  "seed_framework_source": ".wavefoundry/framework"
+}

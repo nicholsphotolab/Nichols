@@ -1,0 +1,211 @@
+{
+  "project_archetypes": [
+    "static-website",
+    "frontend-spa"
+  ],
+  "project_traits": [
+    "react-19",
+    "typescript",
+    "vite",
+    "css-modules",
+    "prerendered-static-html",
+    "no-backend",
+    "client-side-storage",
+    "marketing-and-ordering"
+  ],
+  "runtime_surfaces": [
+    "browser",
+    "build-time Node scripts",
+    "GitHub Actions"
+  ],
+  "deployment_modes": [
+    "github-pages (push to main)",
+    "manual upload of out/ to Network Solutions"
+  ],
+  "security_sensitivity": "low: no backend, accounts or payments; order form fields (name, phone, email, address) stay in component state and are printed",
+  "performance_sensitivity": "high: image-heavy pages for a mobile-first audience",
+  "design_sensitivity": "high: brand-led editorial design, accessibility required on every change",
+  "design_system": {
+    "design_evidence": {
+      "detected": true,
+      "stack_specific_source": "CSS custom properties in src/globals.css, per-component CSS Modules, design context in .impeccable.md",
+      "has_design_tokens": true,
+      "token_files": [
+        "src/globals.css"
+      ],
+      "has_component_library": false,
+      "component_library": null,
+      "has_storybook": false,
+      "storybook_config_path": null,
+      "has_typography_system": true,
+      "typography_source": "ABC Areal Variable via --font-sans in src/globals.css, injected by src/components/layout/FontFace.tsx",
+      "ui_roots": [
+        "src/"
+      ],
+      "detected_methodology": [
+        "css-modules"
+      ],
+      "external_token_package": null,
+      "style_dictionary_build": null,
+      "figma_library_links": []
+    },
+    "mode": "extract-mirror",
+    "pattern_signals": {
+      "has_navigation_patterns": {
+        "present": true,
+        "evidence": "src/components/layout/Nav.tsx"
+      },
+      "has_feedback_patterns": {
+        "present": true,
+        "evidence": "src/order/AddedToOrder.tsx"
+      },
+      "has_data_patterns": {
+        "present": true,
+        "evidence": "src/components/page/ProductGrid.tsx"
+      },
+      "has_trust_patterns": false,
+      "has_chart_patterns": false,
+      "has_a11y_artifacts": {
+        "present": true,
+        "evidence": ".claude/agents/accessibility-reviewer.md"
+      },
+      "has_motion": {
+        "present": true,
+        "evidence": "src/globals.css easing tokens"
+      },
+      "has_responsive_tokens": {
+        "present": true,
+        "evidence": "src/globals.css 700px breakpoint"
+      },
+      "has_form_validation": {
+        "present": true,
+        "evidence": "src/quote/QuoteForm.tsx native required fields"
+      },
+      "has_state_patterns": false
+    },
+    "product_class_signals": {
+      "is_multi_platform": false,
+      "has_marketing_surface": false,
+      "has_email_templates": false,
+      "has_print_surface": {
+        "present": true,
+        "evidence": "src/order/OrderForm.tsx and @media print in src/globals.css"
+      },
+      "has_offline_support": false,
+      "has_notification_patterns": false
+    }
+  },
+  "code_patterns": {
+    "naming": "PascalCase components with paired .module.css; camelCase helpers; useX hooks",
+    "error_handling": "guard and fall back: storage and fs access wrapped in try/catch, invalid drafts discarded",
+    "abstraction_depth": "direct React components with small shared hooks in src/lib",
+    "initialization": "React context (OrderProvider) mounted once in RootLayout; plain module data",
+    "test_structure": "co-located *.test.ts run by node --test; tests: src/lib/dxCode.test.ts, src/film/orbitPhotos.test.ts, src/film/photoCredits.test.ts",
+    "module_organization": "grouped by product feature (film, video, order, passport, quote, faq, home) plus components/ and lib/"
+  },
+  "persona_candidates": [
+    {
+      "name": "first-time-film-customer",
+      "evidence": ".impeccable.md Users section",
+      "related_factor_ids": []
+    },
+    {
+      "name": "regular-film-customer",
+      "evidence": ".impeccable.md Users section; reorder flow in src/order",
+      "related_factor_ids": []
+    },
+    {
+      "name": "lab-counter-staff",
+      "evidence": "printable order sheet in src/order/OrderForm.tsx",
+      "related_factor_ids": []
+    },
+    {
+      "name": "site-maintainer",
+      "evidence": "README.md deploy and image drop-in conventions; scripts/generateStaticData.ts",
+      "related_factor_ids": [
+        "05",
+        "10"
+      ]
+    }
+  ],
+  "factor_review": {
+    "01": {
+      "name": "Codebase",
+      "status": "not-applicable",
+      "rationale": "One repository, one deployable static site."
+    },
+    "02": {
+      "name": "Dependencies",
+      "status": "not-applicable",
+      "rationale": "npm with package-lock.json and npm ci covers this; generic review is enough."
+    },
+    "03": {
+      "name": "Config",
+      "status": "partial",
+      "rationale": "Only build-time config: GITHUB_ACTIONS/GITHUB_REPOSITORY select the base path in vite.config.ts."
+    },
+    "04": {
+      "name": "Backing services",
+      "status": "not-applicable",
+      "rationale": "No backend or database; quote requests use mailto and ordering links out."
+    },
+    "05": {
+      "name": "Build, release, run",
+      "status": "partial",
+      "rationale": "scripts/build.mjs prerenders to out/; GitHub Pages deploys from main; Network Solutions upload is manual."
+    },
+    "06": {
+      "name": "Processes",
+      "status": "not-applicable",
+      "rationale": "No server processes."
+    },
+    "07": {
+      "name": "Port binding",
+      "status": "not-applicable",
+      "rationale": "Static files only."
+    },
+    "08": {
+      "name": "Concurrency",
+      "status": "not-applicable",
+      "rationale": "No server workload."
+    },
+    "09": {
+      "name": "Disposability",
+      "status": "not-applicable",
+      "rationale": "No long-running processes."
+    },
+    "10": {
+      "name": "Dev/prod parity",
+      "status": "partial",
+      "rationale": "Two hosts with different base paths (/Nichols/ on Pages, / on Network Solutions)."
+    },
+    "11": {
+      "name": "Logs",
+      "status": "not-applicable",
+      "rationale": "No runtime logging."
+    },
+    "12": {
+      "name": "Admin processes",
+      "status": "not-applicable",
+      "rationale": "No admin tasks beyond the build."
+    },
+    "13": {
+      "name": "API first",
+      "status": "not-applicable",
+      "rationale": "No API is provided or consumed."
+    },
+    "14": {
+      "name": "Telemetry",
+      "status": "not-applicable",
+      "rationale": "No analytics or telemetry found in src/."
+    },
+    "15": {
+      "name": "Authentication and authorization",
+      "status": "not-applicable",
+      "rationale": "No accounts or protected content."
+    }
+  },
+  "vendored_paths": [
+    ".wavefoundry/**"
+  ]
+}

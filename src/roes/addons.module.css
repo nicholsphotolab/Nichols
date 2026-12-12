@@ -1,0 +1,216 @@
+/* Add-on cards for the ROES Mounting, Spray and Texture groups.
+   Everything is scoped to [data-addon], which addons.ts sets on each group.
+   ROES's own markup is only styled, never moved. */
+
+.root :global([data-addon]) {
+  padding: 16px 16px 8px;
+  border-bottom: 1px solid var(--bw-200);
+}
+
+/* Always open: the summary (label and chevron) is replaced by the question. */
+.root :global([data-addon] > summary) {
+  display: none;
+}
+
+.root :global([data-addon] .addon-intro) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.root :global([data-addon] .addon-question) {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.root :global([data-addon] .addon-hint) {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--bw-600);
+}
+
+/* Cards: the "No" button and every ROES option wrapper. */
+.root :global([data-addon] .addon-no),
+.root :global([data-addon] .option-wrapper) {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 16px;
+  background: var(--paper-white);
+  border: 2px solid var(--bw-200);
+  border-radius: 12px;
+  color: var(--black);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+
+.root :global([data-addon] .addon-no) {
+  display: flex;
+  align-items: center;
+  font: inherit;
+}
+
+/* The theme squares every ROES button with an id selector; this wins it back. */
+.root :global(#roes-web [data-addon] .addon-no) {
+  border-radius: 12px;
+}
+
+.root :global([data-addon] .option-group-buttons-grid) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 0;
+}
+
+.root :global([data-addon] .option-group-buttons-grid > div) {
+  display: contents;
+}
+
+.root :global([data-addon] .details-content) {
+  padding: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .root :global([data-addon] .addon-no:hover),
+  .root :global([data-addon] .option-wrapper:not([data-unavailable]):hover) {
+    border-color: var(--bw-600);
+    background: var(--paper-white);
+  }
+}
+
+/* Selected: 2px dark border. "No" is selected whenever none of the group's
+   radios is checked (read from the inputs by CSS, so it can't drift). */
+.root :global([data-addon] .option-wrapper:has(input:checked)),
+.root :global([data-addon]:not(:has(.option-wrapper input:checked)) .addon-no) {
+  border-color: var(--black);
+}
+
+/* Keyboard focus lands on the real (hidden) input or the No button. */
+.root :global([data-addon] .option-wrapper:has(input:focus-visible)),
+.root :global([data-addon] .addon-no:focus-visible) {
+  outline: 2px solid var(--darkroom-red);
+  outline-offset: 2px;
+}
+
+/* Card layout: name and sub-line on the left, price on the right. */
+.root :global([data-addon] .btn-option-wrapper) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+.root :global([data-addon] .option-labels-wrapper) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.root :global([data-addon] .radiobox-radio) {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+/* Native radio: invisible but still the real, focusable control, stretched over
+   the whole card so any click lands on it. ROES treats a second click on a
+   checked radio as "clear". */
+.root :global([data-addon] .option-wrapper input.radiobox) {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.root :global([data-addon] .radiobox-label) {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0;
+  color: var(--black);
+}
+
+.root :global([data-addon] .addon-src) {
+  display: none;
+}
+
+.root :global([data-addon] .addon-name) {
+  font-size: 16px;
+  line-height: normal;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.root :global([data-addon] .addon-sub) {
+  font-size: 13px;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: var(--bw-600);
+}
+
+.root :global([data-addon] .option-sublabel) {
+  display: none;
+}
+
+/* "$2.25" becomes "+$2.25". */
+.root :global([data-addon] .price-label-tooltip-indicator) {
+  flex: none;
+}
+
+.root :global([data-addon] .price-label) {
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  color: var(--black);
+}
+
+.root :global([data-addon] .price-label:not(:empty)::before) {
+  content: "+";
+}
+
+/* Unavailable at this size. */
+.root :global([data-addon] .option-wrapper[data-unavailable]) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.root :global([data-addon] .option-wrapper[data-unavailable] input.radiobox) {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root :global([data-addon] .addon-no),
+  .root :global([data-addon] .option-wrapper) {
+    transition: none;
+  }
+}
+
+/* ROES pads its labels for the radio circle that is now hidden; remove that,
+   and keep a gap between the name and the price. */
+.root :global(#roes-web [data-addon] .btn-option-wrapper),
+.root :global(#roes-web [data-addon] .option-labels-wrapper),
+.root :global(#roes-web [data-addon] label.radiobox-radio),
+.root :global(#roes-web [data-addon] .radiobox-label) {
+  margin: 0;
+  padding: 0;
+}
+
+.root :global(#roes-web [data-addon] .option-labels-wrapper) {
+  margin-right: 16px;
+}

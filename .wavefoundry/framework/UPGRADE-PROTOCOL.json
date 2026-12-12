@@ -1,0 +1,8 @@
+{
+  "artifact_type": "feature",
+  "build_id": "q7yp",
+  "minimum_runner_protocol": 2,
+  "release_version": "1.59.0+q7yp",
+  "schema_version": 1,
+  "upgrade_protocol_version": 2
+}

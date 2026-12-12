@@ -1,3 +1,173 @@
 {
-  "worktree": { "bgIsolation": "none" }
+  "worktree": {
+    "bgIsolation": "none"
+  },
+  "hooks": {
+    "SubagentStart": [
+      {
+        "matcher": "^code-modernization:[A-Za-z0-9][A-Za-z0-9_-]*$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B -c \"import os,runpy,sys; root=os.environ.get('CLAUDE_PROJECT_DIR'); root or sys.exit('wavefoundry hook .claude/hooks/wf-modernization-briefing.py: missing project root environment variable CLAUDE_PROJECT_DIR'); runpy.run_path(os.path.join(root, '.claude', 'hooks', 'wf-modernization-briefing.py'), run_name='__main__')\"",
+            "statusMessage": "Briefing modernization agent on Wavefoundry...",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c \"import os,runpy,sys; sys.excepthook=lambda t,v,b:(print('wavefoundry hook .claude/hooks/pre-edit.py failed; blocking the edit:',repr(v),file=sys.stderr),os._exit(2)); root=os.environ.get('CLAUDE_PROJECT_DIR'); root or (print('wavefoundry hook .claude/hooks/pre-edit.py: missing project root environment variable CLAUDE_PROJECT_DIR',file=sys.stderr),os._exit(2)); runpy.run_path(os.path.join(root, '.claude', 'hooks', 'pre-edit.py'), run_name='__main__')\"",
+            "statusMessage": "Checking framework edit gates..."
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c \"import os,runpy,sys; root=os.environ.get('CLAUDE_PROJECT_DIR'); root or sys.exit('wavefoundry hook .claude/hooks/post-edit.py: missing project root environment variable CLAUDE_PROJECT_DIR'); runpy.run_path(os.path.join(root, '.claude', 'hooks', 'post-edit.py'), run_name='__main__')\"",
+            "statusMessage": "Running docs gates..."
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c \"import os,runpy,sys; root=os.environ.get('CLAUDE_PROJECT_DIR'); root or sys.exit('wavefoundry hook .claude/hooks/session-capture.py: missing project root environment variable CLAUDE_PROJECT_DIR'); runpy.run_path(os.path.join(root, '.claude', 'hooks', 'session-capture.py'), run_name='__main__')\"",
+            "statusMessage": "Capturing session state..."
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c \"import os,runpy,sys; root=os.environ.get('CLAUDE_PROJECT_DIR'); root or sys.exit('wavefoundry hook .claude/hooks/context-efficiency-project.py: missing project root environment variable CLAUDE_PROJECT_DIR'); runpy.run_path(os.path.join(root, '.claude', 'hooks', 'context-efficiency-project.py'), run_name='__main__')\"",
+            "statusMessage": "Scheduling context-efficiency projection..."
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c \"import os,runpy,sys; root=os.environ.get('CLAUDE_PROJECT_DIR'); root or sys.exit('wavefoundry hook .claude/hooks/wf-session-start.py: missing project root environment variable CLAUDE_PROJECT_DIR'); runpy.run_path(os.path.join(root, '.claude', 'hooks', 'wf-session-start.py'), run_name='__main__')\"",
+            "statusMessage": "Checking Wavefoundry setup readiness...",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "attribution": {
+    "commit": ""
+  },
+  "permissions": {
+    "allow": [
+      "mcp__wavefoundry__code_ask",
+      "mcp__wavefoundry__code_callgraph",
+      "mcp__wavefoundry__code_callhierarchy",
+      "mcp__wavefoundry__code_commit_provenance",
+      "mcp__wavefoundry__code_constants",
+      "mcp__wavefoundry__code_definition",
+      "mcp__wavefoundry__code_dependencies",
+      "mcp__wavefoundry__code_graph_community",
+      "mcp__wavefoundry__code_graph_path",
+      "mcp__wavefoundry__code_hover",
+      "mcp__wavefoundry__code_impact",
+      "mcp__wavefoundry__code_keyword",
+      "mcp__wavefoundry__code_lexical",
+      "mcp__wavefoundry__code_list_files",
+      "mcp__wavefoundry__code_outline",
+      "mcp__wavefoundry__code_pattern",
+      "mcp__wavefoundry__code_read",
+      "mcp__wavefoundry__code_references",
+      "mcp__wavefoundry__code_risk_score",
+      "mcp__wavefoundry__code_search",
+      "mcp__wavefoundry__docs_search",
+      "mcp__wavefoundry__index_build_status",
+      "mcp__wavefoundry__index_health",
+      "mcp__wavefoundry__memory_brief",
+      "mcp__wavefoundry__memory_search",
+      "mcp__wavefoundry__seed_get",
+      "mcp__wavefoundry__wf_audit",
+      "mcp__wavefoundry__wf_audit_install",
+      "mcp__wavefoundry__wf_current_wave",
+      "mcp__wavefoundry__wf_gate_status",
+      "mcp__wavefoundry__wf_get_handoff",
+      "mcp__wavefoundry__wf_get_prompt",
+      "mcp__wavefoundry__wf_get_spec",
+      "mcp__wavefoundry__wf_gpu_doctor",
+      "mcp__wavefoundry__wf_graph_report",
+      "mcp__wavefoundry__wf_help",
+      "mcp__wavefoundry__wf_list_plans",
+      "mcp__wavefoundry__wf_list_waves",
+      "mcp__wavefoundry__wf_map",
+      "mcp__wavefoundry__wf_server_info",
+      "mcp__wavefoundry__wf_stats",
+      "mcp__wavefoundry__wf_techdocs_audit",
+      "mcp__wavefoundry__wf_upgrade_status",
+      "mcp__wavefoundry__wf_validate_docs"
+    ]
+  },
+  "wavefoundryManagedAllow": [
+    "mcp__wavefoundry__code_ask",
+    "mcp__wavefoundry__code_callgraph",
+    "mcp__wavefoundry__code_callhierarchy",
+    "mcp__wavefoundry__code_commit_provenance",
+    "mcp__wavefoundry__code_constants",
+    "mcp__wavefoundry__code_definition",
+    "mcp__wavefoundry__code_dependencies",
+    "mcp__wavefoundry__code_graph_community",
+    "mcp__wavefoundry__code_graph_path",
+    "mcp__wavefoundry__code_hover",
+    "mcp__wavefoundry__code_impact",
+    "mcp__wavefoundry__code_keyword",
+    "mcp__wavefoundry__code_lexical",
+    "mcp__wavefoundry__code_list_files",
+    "mcp__wavefoundry__code_outline",
+    "mcp__wavefoundry__code_pattern",
+    "mcp__wavefoundry__code_read",
+    "mcp__wavefoundry__code_references",
+    "mcp__wavefoundry__code_risk_score",
+    "mcp__wavefoundry__code_search",
+    "mcp__wavefoundry__docs_search",
+    "mcp__wavefoundry__index_build_status",
+    "mcp__wavefoundry__index_health",
+    "mcp__wavefoundry__memory_brief",
+    "mcp__wavefoundry__memory_search",
+    "mcp__wavefoundry__seed_get",
+    "mcp__wavefoundry__wf_audit",
+    "mcp__wavefoundry__wf_audit_install",
+    "mcp__wavefoundry__wf_current_wave",
+    "mcp__wavefoundry__wf_gate_status",
+    "mcp__wavefoundry__wf_get_handoff",
+    "mcp__wavefoundry__wf_get_prompt",
+    "mcp__wavefoundry__wf_get_spec",
+    "mcp__wavefoundry__wf_gpu_doctor",
+    "mcp__wavefoundry__wf_graph_report",
+    "mcp__wavefoundry__wf_help",
+    "mcp__wavefoundry__wf_list_plans",
+    "mcp__wavefoundry__wf_list_waves",
+    "mcp__wavefoundry__wf_map",
+    "mcp__wavefoundry__wf_server_info",
+    "mcp__wavefoundry__wf_stats",
+    "mcp__wavefoundry__wf_techdocs_audit",
+    "mcp__wavefoundry__wf_upgrade_status",
+    "mcp__wavefoundry__wf_validate_docs"
+  ]
 }

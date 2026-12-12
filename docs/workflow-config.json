@@ -1,0 +1,80 @@
+{
+  "lifecycle_id_policy": {
+    "epoch_utc": "2026-12-04T00:00:00Z",
+    "scheme_version": "v2",
+    "node_bits": 0,
+    "offset": 264075,
+    "project_seed": "2026-12-04T21:54:49.263703+00:00|Nichols",
+    "prefix_width": 5,
+    "notes": "Scheme v2 (provisioned at 2026-12-04T00:00:00Z): value = offset + days_since_epoch * 4096 + blake2s-hash entropy (12 deterministic bits of kind+slug), base36, minimum width 5, no modulo \u2014 past 36^5 (~40 yr) IDs widen gracefully to 6 chars, never wrap. Lex/value order == time order for existing and new IDs (offset clears all pre-provisioning values); within a single day, IDs order by hash entropy, not mint time. node_bits is reserved (0 = full 12-bit hash entropy); hour_offset is v1-only and ignored under v2. Do not hand-edit epoch_utc, offset, or scheme_version after provisioning \u2014 issued IDs depend on them."
+  },
+  "wave_implement": {
+    "enabled": true
+  },
+  "wave_review": {
+    "enabled": true,
+    "delivery_mode": "targeted"
+  },
+  "agent_memory": {
+    "enabled": true,
+    "record_model": "typed_memory_records"
+  },
+  "project_persona_generation": {
+    "enabled": true
+  },
+  "prompt_generation": {
+    "seed_framework_source": ".wavefoundry/framework"
+  },
+  "factor_review_policy": {
+    "required": true,
+    "applicable_factors": []
+  },
+  "persona_review_policy": {
+    "required": true,
+    "enabled": true
+  },
+  "design_review_triggers": [
+    "ui-surface-change",
+    "new-color-token",
+    "new-component-pattern",
+    "typography-change",
+    "hig-departure"
+  ],
+  "require_design_review_for_ui_surface_changes": true,
+  "enabled_agent_roles": [
+    "implementer",
+    "planner",
+    "wave-coordinator",
+    "guru",
+    "frontend-developer",
+    "code-reviewer",
+    "qa-reviewer",
+    "architecture-reviewer",
+    "security-reviewer",
+    "performance-reviewer",
+    "council-chair",
+    "reality-checker",
+    "red-team",
+    "archetype-council",
+    "senior-engineering-challenger"
+  ],
+  "drift_policy": {
+    "modes": [
+      "quick",
+      "targeted",
+      "full"
+    ],
+    "seed": ".wavefoundry/framework/seeds/140-reindex-ongoing.prompt.md",
+    "watch": [
+      "src/App.tsx",
+      "src/routeMeta.ts",
+      "src/globals.css",
+      "scripts/",
+      "package.json",
+      ".github/workflows/",
+      "docs/prompts/",
+      "docs/agents/personas/"
+    ],
+    "reindex": "index_build(mode='update') after material changes"
+  }
+}

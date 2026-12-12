@@ -1,24 +1,24 @@
 import Nav from "@/components/layout/Nav";
-import FilmHero, { type HeroSlide } from "./FilmHero";
+import FilmOrbitHero from "./FilmOrbitHero";
+import type { OrbitPhoto } from "./orbitPhotos";
 import ProductGrid from "@/components/page/ProductGrid";
 import ProcessSteps from "@/components/page/ProcessSteps";
 import { FILM_CARDS, FILM_STEPS } from "./filmPageContent";
-import heroSlidesData from "@/data/generated/filmHeroSlides.json";
+import orbitPhotosData from "@/data/generated/filmOrbitPhotos.json";
 import page from "@/components/page/Page.module.css";
 
-// Hero slides are generated at build/dev-server start by
-// scripts/generateStaticData.ts from the image files under public/FILM/ and
-// public/FILM/mobile/ — see that script for the filename → stock / process /
-// format convention.
-const heroSlides: { desktop: HeroSlide[]; mobile: HeroSlide[] } = heroSlidesData;
+// The orbit photos are generated at build/dev-server start by
+// scripts/generateStaticData.ts: every distinct photo under public/FILM/,
+// resized into public/orbit/ — see that script and orbitPhotos.ts.
+const orbitPhotos: OrbitPhoto[] = orbitPhotosData;
 
 export default function FilmPage() {
   return (
     <>
-      <Nav activeHref="/film" />
+      <Nav activeHref="/film" solid />
 
       <main id="main" tabIndex={-1} className={page.page}>
-        <FilmHero slides={heroSlides.desktop} mobileSlides={heroSlides.mobile} />
+        <FilmOrbitHero photos={orbitPhotos} />
 
         <ProductGrid
           id="film-services"

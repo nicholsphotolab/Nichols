@@ -19,7 +19,9 @@ export function render(url: string) {
   );
   const meta = getRouteMeta(url);
   const head = `<title>${meta.title}</title>\n    <meta name="description" content="${meta.description.replace(/"/g, "&quot;")}" />`;
-  return { html, head };
+  // Whether the page pins the solid nav bar (see routeMeta.ts): build.mjs
+  // puts data-nav-scrolled="true" on that page's <html> tag.
+  return { html, head, solidNav: meta.solidNav === true };
 }
 
 export { ROUTES, SITE_URL };

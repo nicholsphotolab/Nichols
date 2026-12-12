@@ -6,6 +6,12 @@
 //     prerendered page's static HTML
 //   - App.tsx's RouteMeta, to keep them correct across client-side navigation
 //   - scripts/build.mjs, for the list of routes to prerender and for sitemap.xml
+//
+// `solidNav` marks every route whose page passes `solid` to <Nav> (the film
+// page, film stock pages, video category pages and the not-found page): the
+// build writes data-nav-scrolled="true" onto that page's <html> tag so the
+// nav's ink is right before any script runs. Set it wherever a page passes
+// `solid`, or that page paints a solid bar with white ink until hydration.
 import { STOCKS } from "@/film/filmStocksData";
 import { CATEGORIES_BY_SLUG } from "@/video/videoTransferData";
 
@@ -20,11 +26,12 @@ function withTemplate(leaf?: string): string {
   return leaf ? `${leaf} — ${SITE_TITLE}` : SITE_TITLE;
 }
 
-export type RouteMeta = { title: string; description: string };
+export type RouteMeta = { title: string; description: string; solidNav?: boolean };
 
 const STATIC_META: Record<string, RouteMeta> = {
   "/": { title: withTemplate(), description: SITE_DESCRIPTION },
   "/film": {
+    solidNav: true,
     title: withTemplate("Film Developing"),
     description:
       "C-41, black & white, and E-6 film developing in Salt Lake City — 35mm, 120, 110, disposables, and sheet film, developed and scanned in-house.",
@@ -52,6 +59,7 @@ const STATIC_META: Record<string, RouteMeta> = {
 };
 
 const NOT_FOUND_META: RouteMeta = {
+  solidNav: true,
   title: withTemplate("Page Not Found"),
   description: SITE_DESCRIPTION,
 };
@@ -63,7 +71,11 @@ export function getRouteMeta(pathname: string): RouteMeta {
   if (stockMatch) {
     const stock = STOCKS[stockMatch[1]];
     return stock
-      ? { title: withTemplate(`${stock.name} Film Developing`), description: stock.blurb }
+      ? {
+          title: withTemplate(`${stock.name} Film Developing`),
+          description: stock.blurb,
+          solidNav: true,
+        }
       : NOT_FOUND_META;
   }
 
@@ -71,7 +83,11 @@ export function getRouteMeta(pathname: string): RouteMeta {
   if (categoryMatch) {
     const category = CATEGORIES_BY_SLUG[categoryMatch[1]];
     return category
-      ? { title: withTemplate(`${category.name} Transfer`), description: category.description }
+      ? {
+          title: withTemplate(`${category.name} Transfer`),
+          description: category.description,
+          solidNav: true,
+        }
       : NOT_FOUND_META;
   }
 

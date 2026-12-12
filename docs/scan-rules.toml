@@ -1,0 +1,10 @@
+# wavefoundry project scan rules
+# false_positive_confirmations_required: auto-detected from git committer count (last 24 months) at install.
+# Override this value if your team size has changed, then delete this comment.
+# confirmation_valid_days: a false-positive confirmation counts only while it is this many days old (default 365; set 0 to disable expiry).
+#   Solo maintainers (single committer) may set 0 — yearly re-confirmation is a no-op when you are the only reviewer who can re-confirm.
+# Add project-specific [[rules]] entries below to extend the framework default ruleset.
+
+[policy]
+false_positive_confirmations_required = 2
+confirmation_valid_days = 365
