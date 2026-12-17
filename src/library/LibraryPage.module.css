@@ -366,3 +366,137 @@
 @media (prefers-reduced-motion: reduce) {
   .motionDot { transition: none !important; }
 }
+
+/* ---------- Component specimens ---------- */
+.specimens {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  gap: 56px var(--grid-gap);
+}
+
+.sectionSpecimens {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+.specimen {
+  grid-column: span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.specimenWide {
+  grid-column: 1 / -1;
+}
+
+.specimenStages {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stageWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stateLabel {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bw-400);
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  min-height: 96px;
+  padding: 24px;
+  border: 1px solid var(--bw-200);
+  color: var(--black);
+  overflow-x: auto;
+}
+
+.stageDark {
+  background: var(--black);
+  color: var(--paper-white);
+  border-color: var(--black);
+}
+
+/* Full-width page sections: no inner padding, so they lay out on the
+   page's own grid exactly as they do on the live pages. */
+.stageBleed {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-top: 1px dashed var(--bw-200);
+  border-bottom: 1px dashed var(--bw-200);
+  overflow: visible;
+}
+
+/* PageHero pulls itself up by --nav-clearance and out by --page-pad to run
+   full-bleed; this padding gives it exactly that room inside the library. */
+.heroStage {
+  margin-inline: calc(-1 * var(--page-pad));
+  padding: var(--nav-clearance) var(--page-pad) 0;
+  overflow: hidden;
+}
+
+.fill {
+  width: 100%;
+}
+
+.source {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--bw-400);
+}
+
+.tokenList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding-top: 4px;
+}
+
+.dxRow {
+  display: flex;
+  gap: 24px;
+}
+
+.jumpRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+}
+
+.demoButton {
+  padding: 12px 20px;
+  border: 0;
+  background: var(--darkroom-red);
+  color: var(--paper-white);
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .demoButton:hover {
+    background: var(--black);
+  }
+}
+
+@media (max-width: 1024px) {
+  .specimen { grid-column: 1 / -1; }
+}
+
+@media (max-width: 700px) {
+  .stage { padding: 16px; }
+  .sectionSpecimens { gap: 56px; }
+}

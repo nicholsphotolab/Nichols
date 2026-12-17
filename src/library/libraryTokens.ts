@@ -41,3 +41,8 @@ export const SPACING = [
   { token: "--nav-clearance", value: "80.5px", use: "Top padding under the fixed nav; heroes pull up by the same amount" },
   { token: "--hero-type-size", value: "clamp(40px, …, 640px)", use: "Every page's hero wordmark, sized so FILM fills 6 columns" },
 ];
+
+export const COMPONENT_SECTIONS = [
+  { id: "pieces", label: "Small pieces" },
+  { id: "sections", label: "Sections" },
+];

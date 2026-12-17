@@ -5,12 +5,14 @@
 // live site.
 //
 // Sections: Foundations (colour, type, spacing & grid, motion, image ratios,
-// utilities). Component sections are added below as they're built.
+// utilities), then Components (small pieces and full page sections, rendered
+// live from LibraryComponents.tsx).
 
 import { useState } from "react";
 import Nav from "@/components/layout/Nav";
 import page from "@/components/page/Page.module.css";
-import { COLORS, EASINGS, SPACING, TYPE_SCALE } from "./libraryTokens";
+import { COLORS, COMPONENT_SECTIONS, EASINGS, SPACING, TYPE_SCALE } from "./libraryTokens";
+import { PageSections, SmallPieces } from "./LibraryComponents";
 import styles from "./LibraryPage.module.css";
 
 const SECTIONS = [
@@ -20,6 +22,7 @@ const SECTIONS = [
   { id: "motion", label: "Motion" },
   { id: "images", label: "Image ratios" },
   { id: "utilities", label: "Utilities" },
+  ...COMPONENT_SECTIONS,
 ];
 
 function Section({ id, label, intro, children }: { id: string; label: string; intro?: string; children: React.ReactNode }) {
@@ -69,7 +72,7 @@ function MotionDemo({ token, curve, use, ms }: (typeof EASINGS)[number]) {
 export default function LibraryPage() {
   return (
     <>
-      <Nav activeHref="/library" />
+      <Nav activeHref="/library" solid />
       <main id="main" tabIndex={-1} className={`${page.page} ${page.roomy} ${styles.library}`}>
         <header className={styles.intro}>
           <p className={styles.kicker}>Nichols Photo Lab</p>
@@ -238,6 +241,15 @@ export default function LibraryPage() {
             </div>
           </div>
         </Section>
+
+        <Section id="pieces" label="Small pieces" intro="The controls the pages are built from, live and clickable. Each shows the states you can set (chosen, on, off, disabled) side by side; hover over any of them to see the hover state.">
+          <SmallPieces />
+        </Section>
+
+        <Section id="sections" label="Sections" intro="Whole blocks as they appear on the pages, filled with the site's real content.">
+          <PageSections />
+        </Section>
+        <span id="library-end" />
       </main>
     </>
   );
