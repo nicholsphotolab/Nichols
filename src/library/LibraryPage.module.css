@@ -1,0 +1,368 @@
+/* LibraryPage.module.css — the /library design-system page. Uses only the
+   tokens from globals.css so it reads like the rest of the site. */
+
+.library {
+  gap: 96px;
+}
+
+/* ---------- Intro ---------- */
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 40px;
+}
+
+.kicker,
+.sectionTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--bw-400);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--hero-type-size);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.8;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.lead,
+.sectionIntro {
+  margin: 0;
+  max-width: calc(100% * 6 / 12 - var(--grid-gap) * 6 / 12);
+  font-size: 20px;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  color: var(--black);
+}
+
+.sectionIntro {
+  font-size: 16px;
+  color: var(--bw-600);
+}
+
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding-top: 8px;
+}
+
+.tocLink,
+.demoLink {
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+/* ---------- Sections ---------- */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--bw-200);
+  scroll-margin-top: var(--nav-clearance);
+}
+
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Meta text block that sits under every specimen */
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  color: var(--bw-600);
+}
+
+.metaName {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+.metaValue {
+  color: var(--black);
+}
+
+.metaUse {
+  color: var(--bw-600);
+}
+
+.token {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  color: var(--darkroom-red);
+}
+
+/* ---------- Colour ---------- */
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  gap: 32px var(--grid-gap);
+}
+
+.swatch {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.swatchChip {
+  aspect-ratio: var(--image-ratio-wide);
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+  border: 1px solid var(--bw-200);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* ---------- Type ---------- */
+.heroType {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.heroWord {
+  font-size: var(--hero-type-size);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.8;
+  color: var(--black);
+}
+
+.typeList {
+  display: flex;
+  flex-direction: column;
+}
+
+.typeRow {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  align-items: baseline;
+  padding: 20px 0;
+  border-top: 1px solid var(--bw-200);
+}
+
+.typeRow > .meta {
+  grid-column: span 4;
+}
+
+.typeSample {
+  grid-column: 5 / -1;
+  margin: 0;
+  line-height: 1.2;
+  color: var(--black);
+}
+
+.numerals {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--black);
+}
+
+/* ---------- Spacing & grid ---------- */
+.gridDemo {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  gap: 8px var(--grid-gap);
+}
+
+.gridCol {
+  height: 120px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 8px;
+  background: color-mix(in srgb, var(--darkroom-red) 12%, transparent);
+  font-size: 12px;
+  color: var(--darkroom-red);
+}
+
+.gridSpan {
+  padding: 10px 12px;
+  background: var(--black);
+  color: var(--paper-white);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tokenTable {
+  display: flex;
+  flex-direction: column;
+}
+
+.tokenRow {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  align-items: baseline;
+  padding: 14px 0;
+  border-top: 1px solid var(--bw-200);
+  font-size: 14px;
+}
+
+.tokenRow > :nth-child(1) { grid-column: span 3; }
+.tokenRow > :nth-child(2) { grid-column: span 3; }
+.tokenRow > :nth-child(3) { grid-column: span 6; }
+
+/* ---------- Motion ---------- */
+.motionList {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.motionRow {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  align-items: center;
+}
+
+.motionTrack {
+  grid-column: span 8;
+  position: relative;
+  height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--bw-200);
+  background: transparent;
+  cursor: pointer;
+}
+
+.motionDot {
+  position: absolute;
+  top: 12px;
+  width: 24px;
+  height: 24px;
+  margin-left: 0;
+  background: var(--darkroom-red);
+  transition-property: left;
+}
+
+.motionRow > .meta {
+  grid-column: span 4;
+}
+
+/* ---------- Image ratios ---------- */
+.ratios {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  align-items: end;
+}
+
+.ratio {
+  grid-column: span 3;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ratioWide {
+  grid-column: span 4;
+}
+
+.ratioBox {
+  width: 100%;
+  background: var(--bw-200);
+}
+
+/* ---------- Utilities ---------- */
+.utilities {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  gap: 32px var(--grid-gap);
+}
+
+.utility {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.utilityStage {
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--bw-200);
+}
+
+.focusDemo {
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--black);
+  outline: 2px solid var(--darkroom-red);
+  outline-offset: 3px;
+}
+
+.skipDemo {
+  padding: 10px 16px;
+  background: var(--black);
+  color: var(--paper-white);
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  .swatch { grid-column: span 4; }
+  .utility { grid-column: span 6; }
+  .ratio { grid-column: span 5; }
+  .ratioWide { grid-column: span 7; }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 700px) {
+  .library { gap: 64px; }
+  .lead { max-width: none; font-size: 18px; }
+  .sectionIntro { max-width: none; }
+  .swatch { grid-column: span 6; }
+  .typeRow > .meta,
+  .typeSample { grid-column: 1 / -1; }
+  .typeSample { padding-top: 8px; }
+  .gridCol { height: 80px; }
+  .tokenRow > :nth-child(1),
+  .tokenRow > :nth-child(2) { grid-column: span 6; }
+  .tokenRow > :nth-child(3) { grid-column: 1 / -1; padding-top: 4px; }
+  .motionTrack,
+  .motionRow > .meta { grid-column: 1 / -1; }
+  .motionRow { row-gap: 8px; }
+  .ratio, .ratioWide { grid-column: span 6; }
+  .utility { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motionDot { transition: none !important; }
+}

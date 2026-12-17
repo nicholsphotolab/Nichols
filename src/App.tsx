@@ -12,6 +12,7 @@ import VideoCategoryPage from "@/video/VideoCategoryPage";
 import QuotePage from "@/quote/QuotePage";
 import FaqPage from "@/faq/FaqPage";
 import PassportPage from "@/passport/PassportPage";
+import LibraryPage from "@/library/LibraryPage";
 
 // Keeps <title>/<meta name="description"> correct across client-side
 // navigation. The prerendered HTML already has the right ones baked in by
@@ -29,6 +30,18 @@ function RouteMeta() {
       document.head.appendChild(tag);
     }
     tag.setAttribute("content", meta.description);
+    // Hidden pages (the /library design system) ask search engines to skip them.
+    let robots = document.querySelector('meta[name="robots"]');
+    if (meta.noindex) {
+      if (!robots) {
+        robots = document.createElement("meta");
+        robots.setAttribute("name", "robots");
+        document.head.appendChild(robots);
+      }
+      robots.setAttribute("content", "noindex");
+    } else {
+      robots?.remove();
+    }
   }, [location.pathname]);
   return null;
 }
@@ -54,6 +67,7 @@ export default function App() {
         <Route path="/quote" element={<QuotePage />} />
         <Route path="/faq" element={<FaqPage />} />
         <Route path="/passport" element={<PassportPage />} />
+        <Route path="/library" element={<LibraryPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </RootLayout>
