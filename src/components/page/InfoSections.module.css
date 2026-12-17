@@ -1,0 +1,108 @@
+/* InfoSections.module.css
+   Text-led sections under a PageHero, used by the prints and about pages.
+   Same measure, heading and rule treatment as the FAQ sections, so the
+   three pages read as one family. */
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  /* 8 of 12 site-grid columns: 100% × 8/12 − gap × 4/12 */
+  width: calc(100% * 8 / 12 - var(--grid-gap) * 4 / 12);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+}
+
+.heading {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--bw-400);
+}
+
+.body {
+  border-top: 1px solid var(--black);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.body p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--black);
+}
+
+/* A short list of label / detail rows, e.g. hours or services. */
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--bw-200);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.rowLabel {
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.rowDetail {
+  color: var(--bw-600);
+  text-align: right;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-top: 8px;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.actions a {
+  color: var(--black);
+}
+
+@media (max-width: 900px) {
+  .sections {
+    width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .sections {
+    gap: 40px;
+  }
+
+  .row {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .rowDetail {
+    text-align: left;
+  }
+}
