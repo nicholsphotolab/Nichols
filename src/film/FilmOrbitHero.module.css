@@ -5,8 +5,7 @@
 
    Stacking inside the hero (isolated):
      1  orbit — the frames
-     2  copy — wordmark, description, button (always above the frames)
-     3  Pause / Play control */
+     2  copy — wordmark, description, button (always above the frames) */
 
 .hero {
   position: relative;
@@ -124,35 +123,6 @@
   -webkit-user-drag: none;
 }
 
-.control {
-  position: absolute;
-  z-index: 3;
-  left: var(--page-pad);
-  bottom: 20px;
-  font: inherit;
-  font-size: 12px;
-  line-height: 1;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--black);
-  background: var(--paper-white);
-  border: 1px solid var(--bw-200);
-  padding: 9px 12px;
-  min-height: 32px;
-  cursor: pointer;
-}
-
-.control:focus-visible {
-  outline: 2px solid var(--darkroom-red);
-  outline-offset: 2px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .control:hover {
-    border-color: var(--black);
-  }
-}
-
 @media (max-width: 700px) {
   /* Phones: FILM fills most of the width, and the description is fitted to
      its ink exactly as on desktop, so both scale together. */
@@ -167,11 +137,6 @@
     line-height: 1.25;
     letter-spacing: 0;
     font-size: var(--desc-size, calc(100vw * 0.026));
-  }
-
-  .control {
-    min-height: 44px;
-    min-width: 44px;
   }
 }
 

@@ -7,7 +7,7 @@
 //
 // The photos are decorative (aria-hidden, empty alt). Frames are positioned
 // from script, so they only exist after mount — the prerendered HTML carries
-// the heading, description, button and Pause/Play control and no frames. All
+// the heading, description and button and no frames. All
 // browser-only calls (matchMedia, ResizeObserver, canvas, document.fonts,
 // requestAnimationFrame) live inside effects.
 //
@@ -87,7 +87,7 @@ export default function FilmOrbitHero({ photos }: { photos: OrbitPhoto[] }) {
 
   useEffect(() => {
     setMounted(true);
-    // Reduced motion starts still; Play still works.
+    // Reduced motion keeps the photos still.
     if (prefersReducedMotion()) setRunning(false);
 
     // Honor a change of that setting while the page is open.
@@ -280,15 +280,6 @@ export default function FilmOrbitHero({ photos }: { photos: OrbitPhoto[] }) {
           View Pricing
         </a>
       </div>
-
-      <button
-        type="button"
-        className={styles.control}
-        aria-label={running ? "Pause photo orbit" : "Play photo orbit"}
-        onClick={() => setRunning((on) => !on)}
-      >
-        {running ? "Pause" : "Play"}
-      </button>
     </section>
   );
 }
