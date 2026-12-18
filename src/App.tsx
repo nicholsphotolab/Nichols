@@ -14,6 +14,8 @@ import FaqPage from "@/faq/FaqPage";
 import PassportPage from "@/passport/PassportPage";
 import RoesTestPage from "@/roes/RoesTestPage";
 import LibraryPage from "@/library/LibraryPage";
+import PrintsPage from "@/prints/PrintsPage";
+import AboutPage from "@/about/AboutPage";
 
 // Keeps <title>/<meta name="description"> correct across client-side
 // navigation. The prerendered HTML already has the right ones baked in by
@@ -70,6 +72,8 @@ export default function App() {
         <Route path="/passport" element={<PassportPage />} />
         <Route path="/roes-test" element={<RoesTestPage />} />
         <Route path="/library" element={<LibraryPage />} />
+        <Route path="/prints" element={<PrintsPage />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </RootLayout>

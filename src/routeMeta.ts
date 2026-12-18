@@ -56,6 +56,16 @@ const STATIC_META: Record<string, RouteMeta> = {
     description:
       "Walk-in passport photos in Salt Lake City — US and international sizes, shot and printed in-house while you wait. Monday–Friday, 9AM–4PM.",
   },
+  "/prints": {
+    title: withTemplate("Prints"),
+    description:
+      "Photo prints in Salt Lake City from negatives, scans, or digital files, up to 60×96 inches on Fuji Professional paper, with in-house mounting and framing.",
+  },
+  "/about": {
+    title: withTemplate("About"),
+    description:
+      "Nichols Photo Lab is a Salt Lake City film lab that develops, scans, and prints in-house. Visit us at 3265 South 1100 East, Monday–Friday, 9AM–5PM.",
+  },
 };
 
 // Pages that are prerendered but kept out of the nav, sitemap and search
