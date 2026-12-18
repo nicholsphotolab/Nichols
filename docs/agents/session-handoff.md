@@ -57,3 +57,13 @@ No paused work.
   the logo stays above the open menu; widening past 900px closes the menu;
   the /library cart note updated to match.
   No other changes are covered.
+
+- 2026-12-17: the operator waived the stage gate (spec, wave, readiness),
+  after the fact, for the library change already committed in `82b59d5`.
+  It was made without a spec or wave, at the operator's direct request in
+  an agent session that ran from a worktree without the Wavefoundry setup.
+  Covered: the DX edge code specimen (DxSpecimen) removed from the /library
+  Components tab, with its `.dxRow` style (LibraryComponents.tsx,
+  LibraryPage.module.css), and "DX edge codes" dropped from the Caption 12
+  use note (libraryTokens.ts). `DxEdgeCode.tsx` and `src/lib/dxCode.ts` are
+  left in place, now unused. No other changes are covered.
