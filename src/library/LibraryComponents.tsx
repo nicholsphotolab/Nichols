@@ -16,6 +16,7 @@ import {
   RowLabel,
   Stepper,
 } from "@/components/configurator/ConfiguratorControls";
+import DxEdgeCode from "@/components/DxEdgeCode";
 import MoreProducts from "@/components/configurator/MoreProducts";
 import PageHero from "@/components/page/PageHero";
 import ProcessSteps from "@/components/page/ProcessSteps";
@@ -33,6 +34,7 @@ import {
   pushPullShort,
 } from "@/film/filmPricing";
 import { STOCKS } from "@/film/filmStocksData";
+import { DEFAULT_CREDIT, creditFor } from "@/film/photoCredits";
 import AddedToOrder from "@/order/AddedToOrder";
 import CartButton from "@/order/CartButton";
 import { useOrder } from "@/order/OrderProvider";
@@ -436,5 +438,92 @@ export function VideoTab() {
         </Stage>
       </Specimen>
     </div>
+  );
+}
+
+/** Components deleted from the code, and the commit that still has each one. */
+const REMOVED: { name: string; file: string; commit: string; was: string }[] = [
+  {
+    name: "Film hero (photo strip)",
+    file: "src/film/FilmHero.tsx",
+    commit: "4ae66a6",
+    was: "The film page's slideshow hero: FILM over the photo, with a black strip naming the stock, process and format, its DX edge code, pause and arrows. Replaced by the orbit hero.",
+  },
+  {
+    name: "Orbit hero Pause/Play",
+    file: "src/film/FilmOrbitHero.tsx",
+    commit: "937d208",
+    was: "A Pause/Play button in the corner of the film orbit hero. The hero is still in use; only the button was taken out.",
+  },
+  {
+    name: "Menu photo stack",
+    file: "src/components/layout/MenuPhotoStack.tsx",
+    commit: "26bb3b6",
+    was: "In the full-screen menu, the hovered link's page hero shown as a stacked photo beside the links.",
+  },
+  {
+    name: "Services index",
+    file: "src/home/ServicesIndex.tsx",
+    commit: "cad6c95",
+    was: "The home page's four service cards: a label over an image, the others desaturating on hover, Video's card playing a silent clip.",
+  },
+];
+
+/** Components kept for later: still in the code but on no page, then ones only git has. */
+export function UnusedTab() {
+  const credits = [
+    { state: "Default, desktop photos", ...creditFor("Portra 400", DEFAULT_CREDIT.desktop) },
+    { state: "Default, phone photos", ...creditFor("Portra 400", DEFAULT_CREDIT.mobile) },
+    { state: "Stock with its own photographer", ...creditFor("Ilford HP5 Plus 400", DEFAULT_CREDIT.desktop) },
+  ];
+  return (
+    <>
+      <div className={styles.specimens}>
+        <Specimen
+          name="DX edge code"
+          source="components/DxEdgeCode.tsx, lib/dxCode.ts"
+          tokens={["--paper-white"]}
+          notes="The barcode printed along a film strip's edge, drawn from the stock name and frame number. Last used on the film hero's photo strip. Its encoding is a behavior contract: docs/architecture/contracts/dx-edge-code.md."
+        >
+          <Stage state="Portra 400, frames 12 and 13" dark>
+            <div className={styles.dxRow}>
+              <DxEdgeCode stock="Portra 400" frame={12} />
+              <DxEdgeCode stock="Portra 400" frame={13} />
+            </div>
+          </Stage>
+        </Specimen>
+        <Specimen
+          name="Photo credits"
+          source="film/photoCredits.ts · creditFor"
+          notes="Who took the film photos, as Instagram handles: a default for each photo set, and per-stock overrides. Kept for a later credits feature."
+        >
+          {credits.map((c) => (
+            <Stage key={c.state} state={c.state}>
+              <a href={c.href} className={`${styles.demoLink} ${styles.creditHandle}`} target="_blank" rel="noreferrer">{c.handle}</a>
+            </Stage>
+          ))}
+        </Specimen>
+      </div>
+      <div className={styles.sectionSpecimens}>
+        <Specimen
+          name="Removed, kept in git"
+          source="git show <commit>^:<file>"
+          notes="Deleted from the code, so they can't be shown live. Each commit below removed it; the command under it prints the last version."
+          wide
+        >
+          <Stage state="Restore from history">
+            <ul className={styles.removedList}>
+              {REMOVED.map((r) => (
+                <li key={r.name} className={styles.removedItem}>
+                  <span className={styles.metaName}>{r.name}</span>
+                  <span className={styles.metaUse}>{r.was}</span>
+                  <code className={styles.source}>git show {r.commit}^:{r.file}</code>
+                </li>
+              ))}
+            </ul>
+          </Stage>
+        </Specimen>
+      </div>
+    </>
   );
 }

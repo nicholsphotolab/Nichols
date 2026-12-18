@@ -486,6 +486,28 @@
   padding-top: 4px;
 }
 
+.creditHandle {
+  text-transform: none;
+}
+
+.dxRow {
+  display: flex;
+  gap: 24px;
+}
+
+.removedList {
+  display: grid;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.removedItem {
+  display: grid;
+  gap: 4px;
+}
+
 .jumpRow {
   display: flex;
   flex-wrap: wrap;

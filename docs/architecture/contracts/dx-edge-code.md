@@ -8,7 +8,7 @@ Last verified: 2026-12-17
 
 ## Purpose
 
-`src/lib/dxCode.ts` turns a film stock name and a frame number into the two-track DX edge barcode a real 35mm negative carries: a clock track on top and a 31-bit data track underneath. It is pure data with no React or aliased imports, so `node --test` loads it directly. `DxEdgeCode.tsx` draws it. Today the only place it is drawn is the `/library` design-system page (`src/library/LibraryComponents.tsx`).
+`src/lib/dxCode.ts` turns a film stock name and a frame number into the two-track DX edge barcode a real 35mm negative carries: a clock track on top and a 31-bit data track underneath. It is pure data with no React or aliased imports, so `node --test` loads it directly. `DxEdgeCode.tsx` draws it. No live page draws it today; it is kept on the `/library` page's Unused tab (`UnusedTab` in `src/library/LibraryComponents.tsx`).
 
 ## Scope
 

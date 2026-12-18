@@ -12,7 +12,7 @@ import { useState } from "react";
 import Nav from "@/components/layout/Nav";
 import page from "@/components/page/Page.module.css";
 import { COLORS, EASINGS, SPACING, TYPE_SCALE } from "./libraryTokens";
-import { ComponentsTab, FaqTab, FilmTab, OrderTab, VideoTab } from "./LibraryComponents";
+import { ComponentsTab, FaqTab, FilmTab, OrderTab, UnusedTab, VideoTab } from "./LibraryComponents";
 import styles from "./LibraryPage.module.css";
 
 // One tab per CSS folder, so each set of styles sits under its own name.
@@ -29,6 +29,7 @@ const TABS: TabDef[] = [
   { id: "home", label: "Home", title: "Home", intro: "The home page hero and intro.", files: ["home/Hero.module.css", "home/HomeIntro.module.css"] },
   { id: "components", label: "Components", title: "Components", intro: "Shared pieces used across pages: controls, layout and page sections." },
   { id: "roes", label: "ROES", title: "ROES", intro: "The ROES test page and its add-ons.", files: ["roes/RoesTestPage.module.css", "roes/addons.module.css"] },
+  { id: "unused", label: "Unused", title: "Unused", intro: "Components on no page today, kept as a record in case they come back." },
 ];
 
 const PANELS: Record<string, () => React.ReactNode> = {
@@ -37,6 +38,7 @@ const PANELS: Record<string, () => React.ReactNode> = {
   faq: () => <FaqTab />,
   order: () => <OrderTab />,
   components: () => <ComponentsTab />,
+  unused: () => <UnusedTab />,
 };
 
 function Section({ id, label, intro, children }: { id: string; label: string; intro?: string; children: React.ReactNode }) {
