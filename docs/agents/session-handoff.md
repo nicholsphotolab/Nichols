@@ -2,7 +2,7 @@
 
 Owner: Engineering
 Status: active
-Last verified: 2026-12-04
+Last verified: 2026-12-17
 
 No paused work.
 
@@ -40,3 +40,20 @@ No paused work.
 - Operator waived the stage gate for one menu change: the photo stack
   (MenuPhotoStack) is removed from the menu, along with its hover state and
   styles. No other changes are covered.
+
+- 2026-12-17: the operator waived the stage gate (spec, wave, readiness),
+  after the fact, for the nav and film-hero changes already committed in
+  `937d208` and `ec3ed54`. They were made without a spec or wave because the
+  agent session ran from a worktree without the Wavefoundry setup, so the
+  edit hooks did not run either. Covered:
+  (1) `937d208`: the film hero's Pause/Play control removed
+  (FilmOrbitHero.tsx / .module.css); reduced motion still starts the orbit still.
+  (2) `ec3ed54`: desktop (>900px) page links FILM / PRINTS / VIDEO / PASSPORT
+  in place of MENU, tightened between 901 and 1100px; phones and tablets get
+  MENU / centred logo / CART, with CART always shown as plain text sharing
+  MENU's `.nav-control` / `.nav-label` style and the logo nudged
+  (`--nav-logo-w` / `--nav-logo-shift` in globals.css) for equal gaps; the
+  home hero logo docks to the same spot; desktop keeps the boxed cart chip;
+  the logo stays above the open menu; widening past 900px closes the menu;
+  the /library cart note updated to match.
+  No other changes are covered.
