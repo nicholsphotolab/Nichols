@@ -1,7 +1,7 @@
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router";
 import App from "./App";
-import { getRouteMeta, ROUTES, SITE_URL } from "./routeMeta";
+import { getRouteMeta, PRERENDER_ROUTES, ROUTES, SITE_URL } from "./routeMeta";
 
 // Called once per route by scripts/build.mjs after the client bundle is
 // built, so each page ships as real static HTML (same outcome as Next's
@@ -18,10 +18,11 @@ export function render(url: string) {
     </StaticRouter>
   );
   const meta = getRouteMeta(url);
-  const head = `<title>${meta.title}</title>\n    <meta name="description" content="${meta.description.replace(/"/g, "&quot;")}" />`;
+  const head = `<title>${meta.title}</title>\n    <meta name="description" content="${meta.description.replace(/"/g, "&quot;")}" />` +
+    (meta.noindex ? `\n    <meta name="robots" content="noindex" />` : "");
   // Whether the page pins the solid nav bar (see routeMeta.ts): build.mjs
   // puts data-nav-scrolled="true" on that page's <html> tag.
   return { html, head, solidNav: meta.solidNav === true };
 }
 
-export { ROUTES, SITE_URL };
+export { PRERENDER_ROUTES, ROUTES, SITE_URL };

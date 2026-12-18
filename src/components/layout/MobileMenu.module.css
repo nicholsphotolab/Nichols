@@ -3,10 +3,8 @@
    edge (MENU / logo center / CART+ORDER PRINTS, per Nav.module.css and
    NavBrand.module.css); at and below 900px it keeps its original position
    and behavior, unchanged, since that page hasn't been redesigned yet.
-   Matches the Figma reference (Frame430, node 2934:1412) for the panel's
-   own content: a left column of large nav links and a photo stack on the
-   right that swaps per hovered nav item (see MenuPhotoStack) — but not for
-   a header row. There's no separate header here: the persistent site bar
+   The panel's own content is a column of large nav links. There's no
+   header row. There's no separate header here: the persistent site bar
    (Nav.tsx) stays visible above the panel while it's open (lifted in
    Nav.module.css) rather than being replaced by a second, differently
    styled one, so this toggle keeps showing (as CLOSE) instead of handing
@@ -94,7 +92,7 @@
   transition: transform 600ms var(--ease-out);
 }
 
-/* ---------- Body: nav list + photo stack ---------- */
+/* ---------- Body: nav list ---------- */
 .body {
   flex: 1 1 auto;
   display: flex;

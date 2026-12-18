@@ -295,12 +295,6 @@
 }
 
 /* ---------- Dividers ---------- */
-.divider {
-  width: 100%;
-  margin: 0;
-  border: 0;
-  border-top: 2px solid var(--black);
-}
 
 /* ---------- Option rows ----------
    Label over pills, no per-row rule (the section dividers do that work). */

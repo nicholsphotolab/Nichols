@@ -10,27 +10,10 @@
 // and all cards flow in a two-column vertical grid.
 
 import { useEffect, useRef, useState } from "react";
-import Image from "@/components/Image";
-import Link from "@/components/SmartLink";
-import { withBasePath } from "@/lib/basePath";
+import ProductCardLink, { type ProductCard } from "./ProductCard";
 import styles from "./ProductGrid.module.css";
 
-export type ProductCard = {
-  /** Bracketed eyebrow above the photo — the process (C‑41) or category. */
-  tag: string;
-  /**
-   * Format name under the photo. Written in mixed case for screen readers
-   * (all-caps text can be read letter by letter); the CSS uppercases it.
-   */
-  title: string;
-  priceLine: string;
-  /** Path relative to /public, or null for the solid placeholder tile. */
-  image: string | null;
-  /** Deep link to the configurator, with ?format= preselecting the pill. */
-  href: string;
-  /** Film stock or video category slug — groups cards for the cross-sell. */
-  family: string;
-};
+export type { ProductCard };
 
 export default function ProductGrid({
   id,
@@ -86,7 +69,7 @@ export default function ProductGrid({
   return (
     <section id={id} className={styles.wrapper} aria-label={label}>
       <div className={styles.header}>
-        <h2 className={styles.heading}>{heading}</h2>
+        <h2 className={`heading-display ${styles.heading}`}>{heading}</h2>
         <div className={styles.arrows}>
           <button
             type="button"
@@ -111,26 +94,7 @@ export default function ProductGrid({
 
       <div className={styles.track} ref={trackRef}>
         {cards.map((c) => (
-          <Link key={`${c.tag} ${c.title}`} href={c.href} className={styles.card}>
-            <span className={styles.cardTag}>[{c.tag}]</span>
-            <div className={styles.cardImage} aria-hidden="true">
-              {c.image ? (
-                <Image
-                  src={withBasePath(c.image)}
-                  alt=""
-                  fill
-                  className={styles.cardImg}
-                  sizes="(max-width: 900px) 45vw, 25vw"
-                />
-              ) : (
-                <div className={styles.cardImageFill} />
-              )}
-            </div>
-            <div className={styles.cardText}>
-              <h3 className={styles.cardFormat}>{c.title}</h3>
-              <p className={styles.cardPrice}>{c.priceLine}</p>
-            </div>
-          </Link>
+          <ProductCardLink key={`${c.tag} ${c.title}`} card={c} className={styles.item} />
         ))}
       </div>
     </section>

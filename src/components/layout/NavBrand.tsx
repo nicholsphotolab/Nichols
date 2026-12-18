@@ -13,7 +13,7 @@ export default function NavBrand() {
       className={styles.brand}
       data-nav-chrome
     >
-      <NicholsLogoSvg className={styles.svg} />
+      <NicholsLogoSvg className="svg-fill" />
     </Link>
   );
 }

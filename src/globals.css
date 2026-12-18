@@ -260,6 +260,35 @@ button {
   transform: none;
 }
 
+/* ---------- Shared component pieces ----------
+   Used by more than one page or component. Colour is set by the component,
+   so these stay neutral about it. */
+
+/* An inline SVG logo that fills its box. */
+.svg-fill {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* The 24px uppercase display heading. */
+.heading-display {
+  margin: 0;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: normal;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* The 2px black rule that divides a section. */
+.rule-black {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 2px solid var(--black);
+}
+
 /* ---------- Printable order sheet ----------
    The printable order form (order/OrderForm.tsx) renders through a portal as a
    direct child of <body>, tagged [data-print-root], and stamps

@@ -25,12 +25,6 @@
 }
 
 .heading {
-  margin: 0;
-  font-weight: 700;
-  font-size: 24px;
-  line-height: normal;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
   color: var(--black);
 }
 
@@ -85,81 +79,15 @@
   display: none;
 }
 
-/* ---------- Card ---------- */
-.card {
+/* ---------- Item: a card's slot in the row (the card itself is ProductCard) ---------- */
+.item {
   /* 3 of 12 columns (quarter row); tablet/mobile widths override below. */
   flex: 0 0 calc(3 * var(--col-unit) + 2 * var(--grid-gap));
-  /* Stop a long card title from forcing the card wider than its flex-basis
-     (which would scale its image box taller and misalign the row). */
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  color: var(--black);
-}
-
-/* Square, cropped-to-fill product shot (Figma node 2827:1465). */
-.cardImage {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  background: var(--paper-white);
-  overflow: hidden;
-}
-
-.cardImg {
-  object-fit: cover;
-  object-position: center;
-}
-
-/* Solid placeholder used in place of a product photo for cards without one. */
-.cardImageFill {
-  position: absolute;
-  inset: 0;
-  background: var(--bw-600);
-}
-
-.cardText {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  width: 100%;
-}
-
-/* Bracketed eyebrow above the photo (Figma node 2841:2522) — the process on
-   film (C-41, B&W, E-6), the product category on video. */
-.cardTag {
-  margin: 0;
-  font-weight: 700;
-  font-size: 14px;
-  line-height: normal;
-  letter-spacing: 0.02em;
-  color: var(--black);
-  text-transform: uppercase;
-}
-
-.cardFormat {
-  margin: 0;
-  font-weight: 400;
-  font-size: 18px;
-  line-height: normal;
-  letter-spacing: 0.02em;
-  color: var(--black);
-  text-transform: uppercase;
-}
-
-.cardPrice {
-  margin: 0;
-  font-weight: 400;
-  font-size: 14px;
-  line-height: normal;
-  letter-spacing: 0.02em;
-  color: var(--bw-600);
 }
 
 /* Tablet: two cards per row (6 of 12 columns each). */
 @media (max-width: 900px) {
-  .card {
+  .item {
     flex-basis: calc(6 * var(--col-unit) + 5 * var(--grid-gap));
   }
 }
@@ -178,20 +106,7 @@
     overflow: visible;
   }
 
-  .card {
+  .item {
     flex-basis: auto;
-    gap: 8px;
-  }
-
-  .cardTag {
-    font-size: 12px;
-  }
-
-  .cardFormat {
-    font-size: 16px;
-  }
-
-  .cardPrice {
-    font-size: 13px;
   }
 }

@@ -26,8 +26,8 @@
   color: var(--black);
 }
 
-.svg {
-  width: 100%;
-  height: 100%;
-  display: block;
+/* The menu has its own links; the hero logo would sit over them. */
+:global(html[data-menu-open]) .logo {
+  visibility: hidden;
 }
+

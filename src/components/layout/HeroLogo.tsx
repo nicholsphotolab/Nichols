@@ -97,7 +97,7 @@ export default function HeroLogo() {
       data-nav-chrome
     >
       <NicholsLogoSvg
-        className={styles.svg}
+        className="svg-fill"
         preserveAspectRatio="xMidYMid meet"
       />
     </Link>

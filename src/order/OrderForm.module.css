@@ -103,12 +103,6 @@
   color: var(--bw-600);
 }
 
-.rule {
-  width: 100%;
-  margin: 0;
-  border: 0;
-  border-top: 2px solid var(--black);
-}
 
 /* ---------- Customer fields ---------- */
 .fields {

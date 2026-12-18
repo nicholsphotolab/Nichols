@@ -67,7 +67,7 @@ function PackageCard({ pkg }: { pkg: Package }) {
 export default function PassportPackages() {
   return (
     <section className={styles.packages} aria-label="Passport packages">
-      <h2 className={styles.packagesHeading}>Passport Packages</h2>
+      <h2 className={`heading-display ${styles.packagesHeading}`}>Passport Packages</h2>
       <div className={styles.cards}>
         {PACKAGES.map((p) => (
           <PackageCard key={p.name} pkg={p} />

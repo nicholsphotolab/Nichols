@@ -286,7 +286,7 @@ export default function CartDrawer() {
             footer below, which is what the design's space-between produces. */}
         <div className={styles.top}>
           <div className={styles.head}>
-            <h2 className={styles.heading}>Your order ({count})</h2>
+            <h2 className="heading-display">Your order ({count})</h2>
             <button type="button" className={styles.close} onClick={closeCart}>
               Close
             </button>

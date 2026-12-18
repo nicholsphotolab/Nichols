@@ -177,7 +177,7 @@ export default function OrderForm({
           </div>
         </header>
 
-        <hr className={styles.rule} />
+        <hr className="rule-black" />
 
         <div className={styles.fields}>
           <label className={styles.field}>
@@ -228,7 +228,7 @@ export default function OrderForm({
           )}
         </div>
 
-        <hr className={styles.rule} />
+        <hr className="rule-black" />
 
         <table className={styles.table}>
           <caption className={styles.caption}>
@@ -310,7 +310,7 @@ export default function OrderForm({
           developed and scanned.
         </p>
 
-        <hr className={styles.rule} />
+        <hr className="rule-black" />
 
         <p className={styles.paymentNote}>{PAYMENT_NOTE[variant]}</p>
 

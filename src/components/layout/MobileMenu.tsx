@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import { useModalFocus } from "@/lib/useModalFocus";
 import Link from "@/components/SmartLink";
 import { NAV_ITEMS, ORDER_URL } from "@/lib/site";
-import MenuPhotoStack from "./MenuPhotoStack";
 import styles from "./MobileMenu.module.css";
 
 // The full-screen panel shows five links, not all six of NAV_ITEMS — matches
@@ -13,7 +12,6 @@ const MENU_ITEMS = NAV_ITEMS.filter((item) => item.href !== "/faq");
 
 export default function MobileMenu({ activeHref }: { activeHref?: string }) {
   const [open, setOpen] = useState(false);
-  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
 
   // Lock page scroll while the menu is open. Set on both roots: html for
   // desktop/modern browsers, body for older iOS Safari (which historically
@@ -62,11 +60,6 @@ export default function MobileMenu({ activeHref }: { activeHref?: string }) {
     focusOnOpen: false,
   });
 
-  // Hovering never fires on touch, so this only ever matters on the
-  // hover-capable layouts MenuPhotoStack renders for (see its CSS module).
-  const clearHover = (href: string) =>
-    setHoveredHref((h) => (h === href ? null : h));
-
   return (
     <>
       <button
@@ -104,8 +97,6 @@ export default function MobileMenu({ activeHref }: { activeHref?: string }) {
                   l.href === activeHref ? styles.active : ""
                 }`}
                 onClick={() => setOpen(false)}
-                onMouseEnter={() => setHoveredHref(l.href)}
-                onMouseLeave={() => clearHover(l.href)}
               >
                 {l.label}
               </Link>
@@ -120,8 +111,6 @@ export default function MobileMenu({ activeHref }: { activeHref?: string }) {
               <span className={styles.orderLinkArrow} aria-hidden="true">↗</span>
             </Link>
           </div>
-
-          <MenuPhotoStack hoveredHref={hoveredHref} />
         </div>
       </nav>
     </>

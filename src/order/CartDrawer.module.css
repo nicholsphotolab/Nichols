@@ -106,15 +106,6 @@
   padding: 30px var(--page-pad) 0;
 }
 
-.heading {
-  margin: 0;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: normal;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-
 .close {
   appearance: none;
   background: transparent;

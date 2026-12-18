@@ -26,7 +26,7 @@ function withTemplate(leaf?: string): string {
   return leaf ? `${leaf} — ${SITE_TITLE}` : SITE_TITLE;
 }
 
-export type RouteMeta = { title: string; description: string; solidNav?: boolean };
+export type RouteMeta = { title: string; description: string; solidNav?: boolean; noindex?: boolean };
 
 const STATIC_META: Record<string, RouteMeta> = {
   "/": { title: withTemplate(), description: SITE_DESCRIPTION },
@@ -55,6 +55,17 @@ const STATIC_META: Record<string, RouteMeta> = {
     title: withTemplate("Passport Photos"),
     description:
       "Walk-in passport photos in Salt Lake City — US and international sizes, shot and printed in-house while you wait. Monday–Friday, 9AM–4PM.",
+  },
+};
+
+// Pages that are prerendered but kept out of the nav, sitemap and search
+// results (they carry <meta name="robots" content="noindex">).
+const HIDDEN_META: Record<string, RouteMeta> = {
+  "/library": {
+    title: withTemplate("Library"),
+    description: "The Nichols Photo Lab design system: colour, type, spacing, motion and components.",
+    solidNav: true,
+    noindex: true,
   },
 };
 
@@ -91,7 +102,7 @@ export function getRouteMeta(pathname: string): RouteMeta {
       : NOT_FOUND_META;
   }
 
-  return STATIC_META[path] ?? NOT_FOUND_META;
+  return STATIC_META[path] ?? HIDDEN_META[path] ?? NOT_FOUND_META;
 }
 
 // Every route that should be prerendered as its own static HTML file and
@@ -101,3 +112,7 @@ export const ROUTES: string[] = [
   ...Object.keys(STOCKS).map((slug) => `/film/${slug}`),
   ...Object.keys(CATEGORIES_BY_SLUG).map((slug) => `/video/${slug}`),
 ];
+
+// Everything scripts/build.mjs writes out as static HTML: the public routes
+// plus the hidden ones, which stay out of sitemap.xml.
+export const PRERENDER_ROUTES: string[] = [...ROUTES, ...Object.keys(HIDDEN_META)];

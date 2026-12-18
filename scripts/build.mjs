@@ -58,11 +58,11 @@ async function main() {
   });
 
   const ssrEntryUrl = pathToFileURL(path.join(SSR_TMP, "entry-server.js")).href;
-  const { render, ROUTES, SITE_URL } = await import(ssrEntryUrl);
+  const { render, ROUTES, PRERENDER_ROUTES, SITE_URL } = await import(ssrEntryUrl);
 
   const template = fs.readFileSync(path.join(OUT_DIR, "index.html"), "utf-8");
 
-  for (const route of ROUTES) {
+  for (const route of PRERENDER_ROUTES) {
     writePage(template, OUT_DIR, route, render(route));
   }
 
@@ -89,7 +89,7 @@ async function main() {
 
   fs.rmSync(SSR_TMP, { recursive: true, force: true });
 
-  console.log(`Prerendered ${ROUTES.length} routes + 404.html to out/`);
+  console.log(`Prerendered ${PRERENDER_ROUTES.length} routes + 404.html to out/`);
 }
 
 main().catch((err) => {

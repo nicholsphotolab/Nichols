@@ -25,9 +25,10 @@ export type LabProduct = {
       slug ("reels"). The family being configured is excluded, and the picker
       spreads its choices across families so the row never doubles up. */
   family: string;
+  /** Bracketed eyebrow above the photo, as on the product grids. */
+  tag: string;
   /** Mixed case for screen readers (all-caps is read letter by letter); the
-      CSS uppercases it. A " - " separator splits the title into two parts
-      that stack on their own lines on mobile. */
+      CSS uppercases it. */
   title: string;
   priceLine: string;
   /** null renders the placeholder block — no product shot exists yet. */
@@ -38,12 +39,11 @@ export type LabProduct = {
 };
 
 export const CATALOG: LabProduct[] = [
-  // Film titles keep their process ("C‑41 - 35mm") — on its own, "35mm"
-  // doesn't say what's being developed.
   ...FILM_CARDS.filter((c) => c.image).map((c) => ({
     service: "film" as const,
     family: c.family,
-    title: `${c.tag} - ${c.title}`,
+    tag: c.tag,
+    title: c.title,
     priceLine: c.priceLine,
     image: c.image,
     href: c.href,
@@ -51,13 +51,14 @@ export const CATALOG: LabProduct[] = [
   ...VIDEO_CARDS.filter((c) => c.image).map((c) => ({
     service: "video" as const,
     family: c.family,
+    tag: c.tag,
     title: c.title,
     priceLine: c.priceLine,
     image: c.image,
     href: c.href,
   })),
   // No product shot yet — renders the placeholder block.
-  { service: "passport", family: "passport", title: "Passport Photos", priceLine: "Starting at $6.50", image: null, href: "/passport" },
+  { service: "passport", family: "passport", tag: "Passport", title: "Photos", priceLine: "Starting at $6.50", image: null, href: "/passport" },
 ];
 
 // Rotation seed, so sibling pages don't all surface the same four cards.

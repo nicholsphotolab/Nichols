@@ -119,16 +119,16 @@ export default function ConfiguratorLayout({
             <p className={styles.blurb}>{blurb}</p>
           </header>
 
-          <hr className={styles.divider} />
+          <hr className="rule-black" />
 
           <div className={styles.rows}>{rows(setInfoRow)}</div>
 
-          <hr className={styles.divider} />
+          <hr className="rule-black" />
 
           {extras && (
             <>
               {extras}
-              <hr className={styles.divider} />
+              <hr className="rule-black" />
             </>
           )}
 
@@ -151,7 +151,7 @@ export default function ConfiguratorLayout({
             </div>
           </div>
 
-          <hr className={styles.divider} />
+          <hr className="rule-black" />
 
           {/* The total lives in the button — one place to read the number
               rather than two that have to agree. */}

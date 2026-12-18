@@ -1,0 +1,92 @@
+/* ProductCard.module.css
+   The product card: a bracketed tag, a square photo cropped to fill (or a solid
+   grey block with no shot yet), then the format name and price. Used by the
+   film and video grids and the "More at the lab" strip, so they all look the
+   same. The parent sets the card's width through className. */
+
+.card {
+  /* Stop a long title from forcing the card wider than its track. */
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--black);
+}
+
+/* Square, cropped-to-fill product shot (Figma node 2827:1465). */
+.cardImage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--paper-white);
+  overflow: hidden;
+}
+
+.cardImg {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Solid placeholder used in place of a product photo for cards without one. */
+.cardImageFill {
+  position: absolute;
+  inset: 0;
+  background: var(--bw-600);
+}
+
+.cardText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+/* Bracketed eyebrow above the photo (Figma node 2841:2522) — the process on
+   film (C-41, B&W, E-6), the product category on video. */
+.cardTag {
+  margin: 0;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: normal;
+  letter-spacing: 0.02em;
+  color: var(--black);
+  text-transform: uppercase;
+}
+
+.cardFormat {
+  margin: 0;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: normal;
+  letter-spacing: 0.02em;
+  color: var(--black);
+  text-transform: uppercase;
+}
+
+.cardPrice {
+  margin: 0;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: normal;
+  letter-spacing: 0.02em;
+  color: var(--bw-600);
+}
+
+/* Phones: the smaller type and tighter stack of the film grid's mobile cards. */
+@media (max-width: 700px) {
+  .card {
+    gap: 8px;
+  }
+
+  .cardTag {
+    font-size: 12px;
+  }
+
+  .cardFormat {
+    font-size: 16px;
+  }
+
+  .cardPrice {
+    font-size: 13px;
+  }
+}
