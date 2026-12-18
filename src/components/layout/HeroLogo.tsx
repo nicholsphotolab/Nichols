@@ -46,25 +46,30 @@ export default function HeroLogo() {
         ? 1
         : Math.min(1, Math.max(0, window.scrollY / range));
 
-      // scaleStart = 1 (rendered at hero size).
-      // scaleEnd = nav-height / hero-height.
-      const scaleEnd = END_HEIGHT / heroH;
-      const scale = 1 + (scaleEnd - 1) * progress;
-
       // tx: constant at END_LEFT through the hero phase (paired with heroW
-      // above, that keeps the large logo gutter-centered), then above 900px
-      // interpolates toward the docked mark's centered position —
-      // NavBrand.module.css centers it in the bar there instead of pinning
-      // it to the left edge. At and below 900px the bar is unchanged, so
-      // dockedCenterTx just collapses back to END_LEFT and tx stays put,
-      // same as before. The docked render is always NATIVE_W wide (scaleEnd
-      // is solved from END_HEIGHT against the hero's fixed aspect ratio,
-      // independent of viewport), so that's what centers against.
-      const dockedCenterTx = vw > 900 ? (vw - NATIVE_W) / 2 : END_LEFT;
+      // above, that keeps the large logo gutter-centered), then interpolates
+      // toward the docked mark's centered position — NavBrand.module.css
+      // centers it in the bar at every width, between MENU (or the page
+      // links) and the cart. Phones dock a smaller mark slightly off centre: both come from
+      // --nav-logo-w / --nav-logo-shift (globals.css), the same values
+      // NavBrand.module.css uses, so the two logos land in the same place.
+      const rootStyle = getComputedStyle(document.documentElement);
+      const dockW =
+        parseFloat(rootStyle.getPropertyValue("--nav-logo-w")) || NATIVE_W;
+      const dockShift =
+        parseFloat(rootStyle.getPropertyValue("--nav-logo-shift")) || 0;
+      const dockH = dockW * (NATIVE_H / NATIVE_W);
+      const dockTop = END_TOP + (END_HEIGHT - dockH) / 2;
+      const dockedCenterTx = (vw - dockW) / 2 + dockShift;
       const tx = END_LEFT + (dockedCenterTx - END_LEFT) * progress;
 
+      // scaleStart = 1 (rendered at hero size); scaleEnd = docked height /
+      // hero height.
+      const scaleEnd = dockH / heroH;
+      const scale = 1 + (scaleEnd - 1) * progress;
+
       // ty: from the start offset below the nav to the nav slot.
-      const ty = START_TOP + (END_TOP - START_TOP) * progress;
+      const ty = START_TOP + (dockTop - START_TOP) * progress;
 
       el.style.setProperty("--logo-w", `${heroW}px`);
       el.style.setProperty("--logo-h", `${heroH}px`);

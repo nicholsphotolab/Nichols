@@ -59,6 +59,98 @@
   height: 33px;
 }
 
+/* Above 900px: FILM / PRINTS / VIDEO / PASSPORT at the bar's left edge, in
+   MENU's place (MENU is hidden there — MobileMenu.module.css). Same type as
+   MENU. The current page is full strength with a 1.5px rule under it; the
+   others are dimmed and come up to full strength on hover. Over a dark hero
+   they're paper-white; on the solid bar, black over --bw-600. */
+.links {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.link {
+  position: relative;
+  padding: 8px 0;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--paper-white);
+  opacity: 0.7;
+  transition:
+    color 180ms var(--ease-out),
+    opacity 180ms var(--ease-out);
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms var(--ease-out);
+}
+
+.link.active {
+  opacity: 1;
+}
+
+.link.active::after {
+  transform: scaleX(1);
+}
+
+.bar[data-scrolled="true"] .link {
+  color: var(--bw-600);
+  opacity: 1;
+}
+
+.bar[data-scrolled="true"] .link.active {
+  color: var(--black);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--darkroom-red);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    opacity: 1;
+  }
+
+  .bar[data-scrolled="true"] .link:hover {
+    color: var(--black);
+  }
+}
+
+/* Just above 900px the centred logo comes within ~20px of PASSPORT's end
+   (and overlaps it below ~980px), so the links tighten there: 14px type,
+   24px apart, which keeps ~40px clear of the logo at 901px. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .links {
+    gap: 24px;
+  }
+
+  .link {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .link::after {
+    transition: none;
+  }
+}
+
 .cta {
   /* Flex child pushed to the right edge of the padded bar. */
   margin-left: auto;
@@ -71,8 +163,7 @@
   text-transform: uppercase;
   color: var(--paper-white);
   background: var(--darkroom-red);
-  /* Fixed box, matching the cart chip's 35px height — the two read as a pair, so
-     any difference in height shows. Stays inline-block rather than becoming a
+  /* Fixed 35px box. Stays inline-block rather than becoming a
      flex container: the reveal arrow leans on vertical-align, which a flex parent
      would switch off. So the label centres on text-align and the 9px padding
      (9 + 17 + 9 = 35) rather than on flex alignment. 120.2px of label inside
@@ -143,6 +234,11 @@
      copy would otherwise fight the still-top-left logo for the same space
      (see the ≤900px override in NavBrand.module.css). */
   .cta {
+    display: none;
+  }
+
+  /* MENU takes over primary navigation here. */
+  .links {
     display: none;
   }
 }

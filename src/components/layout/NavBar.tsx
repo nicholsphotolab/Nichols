@@ -8,7 +8,7 @@
 // (e.g. the configurators) pass `solid` to skip the scrim entirely and pin the
 // solid bar from the top. A `solid` bar renders data-scrolled="true" itself, so
 // the prerendered HTML already has it; the matching html[data-nav-scrolled]
-// (which recolors the brand, MENU and cart chip) comes from the page's
+// (which recolors the brand, MENU and cart label) comes from the page's
 // `solidNav` flag in routeMeta.ts, written by scripts/build.mjs.
 
 import { useEffect, useRef, type ReactNode } from "react";

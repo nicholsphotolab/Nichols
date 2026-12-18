@@ -1,8 +1,6 @@
-/* The site's primary nav: a MENU control that opens this full-screen panel,
-   at every width — not just mobile. Above 900px it sits at the bar's left
-   edge (MENU / logo center / CART+ORDER PRINTS, per Nav.module.css and
-   NavBrand.module.css); at and below 900px it keeps its original position
-   and behavior, unchanged, since that page hasn't been redesigned yet.
+/* The site's primary nav at and below 900px: a MENU control that opens this
+   full-screen panel. Above 900px there's no MENU — the bar shows FILM /
+   PRINTS / VIDEO / PASSPORT inline at its left edge instead (Nav.tsx).
    The panel's own content is a column of large nav links. There's no
    header row. There's no separate header here: the persistent site bar
    (Nav.tsx) stays visible above the panel while it's open (lifted in
@@ -17,51 +15,38 @@
    panel is up and each one switches to black off that, mirroring how they
    already respond to html[data-nav-scrolled]. */
 
+/* At the bar's left edge, opposite the cart, with the logo centred between
+   them. The same control as CART: type, padding and the hover rule come from
+   .nav-control / .nav-label (globals.css); only position and colour are set
+   here. 6px above and below the 32px label makes a 44px target, and top: 8px
+   puts the label's centre on the bar's 30px midline, level with the logo and
+   CART. */
 .toggle {
   display: block;
   position: fixed;
-  top: 13.5px;
-  right: 20px;
+  top: 8px;
+  left: var(--page-pad);
   z-index: 11;
   appearance: none;
   background: transparent;
   border: 0;
-  padding: 0;
-  font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: 16px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  padding: 6px 12px 6px 0;
   color: var(--paper-white);
   cursor: pointer;
   transition: color 220ms var(--ease-out);
 }
 
+/* Above 900px the bar shows its own links (Nav.tsx), so there's no MENU. */
 @media (min-width: 901px) {
   .toggle {
-    left: var(--page-pad);
-    right: auto;
-  }
-}
-
-/* Phone: 20px, as drawn (node 3154:1591), its capitals centred on the bar's
-   midline (30px down) with the logo — the line box sits 4px lower than that,
-   since caps ride above the middle of it. The 10px of padding all round makes
-   a 44px tap target; the label still ends at the page margin. */
-@media (max-width: 700px) {
-  .toggle {
-    top: 12px;
-    right: calc(var(--page-pad) - 10px);
-    padding: 10px;
-    font-size: 20px;
-    line-height: 24px;
+    display: none;
   }
 }
 
 /* Dark once the solid white bar snaps in, and likewise while this panel is
    open — both put paper-white behind the label. Only needed here now that
    the toggle stays visible (as CLOSE) instead of hiding while open — the
-   brand mark and cart chip already do this same swap. */
+   brand mark and cart label already do this same swap. */
 :global(html[data-nav-scrolled="true"]) .toggle,
 :global(html[data-menu-open]) .toggle {
   color: var(--black);
@@ -156,24 +141,6 @@
 @media (min-width: 901px) {
   .orderLink {
     display: none;
-  }
-}
-
-/* The trigger's target, on the devices that reach for it with a thumb. The
-   label is 16px type in a box that hugs it — 49 × 20px, which is a small thing
-   to hit in the corner of a phone held one-handed, and it sits right against
-   the screen edge where the grip already interferes.
-
-   Grown by padding rather than by size, and paid for out of `top`: 12px of
-   padding with the offset pulled back 12px leaves the word exactly where it
-   was and the box 61 × 44. Padding only on the left, since `right: 20px`
-   anchors that edge and padding there would push the label off it. Only
-   below 900px — above that the trigger sits at the bar's left edge instead,
-   with page-pad already giving it room. */
-@media (max-width: 700px) {
-  .toggle {
-    top: 1.5px;
-    padding: 12px 0 12px 12px;
   }
 }
 

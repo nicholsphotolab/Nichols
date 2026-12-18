@@ -28,6 +28,22 @@ export default function MobileMenu({ activeHref }: { activeHref?: string }) {
     };
   }, [open]);
 
+  // Above 900px there's no MENU to close the panel with (the bar has its own
+  // links), so widening the window past that closes it.
+  useEffect(() => {
+    if (!open) return;
+    const mq = window.matchMedia("(min-width: 901px)");
+    if (mq.matches) {
+      setOpen(false);
+      return;
+    }
+    const onChange = () => {
+      if (mq.matches) setOpen(false);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, [open]);
+
   // Flag the open panel globally, the same way NavBar flags the scrolled bar.
   // The controls that stay on top of the panel — the brand mark and the cart
   // button — are fixed elements outside it, coloured paper-white for a dark
@@ -65,13 +81,13 @@ export default function MobileMenu({ activeHref }: { activeHref?: string }) {
       <button
         type="button"
         ref={toggleRef}
-        className={styles.toggle}
+        className={`nav-control ${styles.toggle}`}
         data-open={open || undefined}
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((v) => !v)}
       >
-        {open ? "Close" : "Menu"}
+        <span className="nav-label">{open ? "Close" : "Menu"}</span>
       </button>
 
       {/* No separate header here — the persistent site bar (Nav.tsx) stays

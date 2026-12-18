@@ -10,16 +10,12 @@
   transition: color 220ms var(--ease-out);
 }
 
-/* Above 900px the bar becomes MENU (left) / logo (center) / CART+ORDER
-   PRINTS (right) — MobileMenu.module.css's .toggle takes the left edge, so
-   the mark centers instead of sitting where it does on the still-unchanged
-   mobile bar below. translateX(-50%) centers on the mark's own width, so
-   this needs no extra width math. */
-@media (min-width: 901px) {
-  .brand {
-    left: 50%;
-    transform: translateX(-50%);
-  }
+/* Centred at every width: MENU (or, above 900px, the page links) holds the
+   bar's left edge and the cart its right. translateX(-50%) centres on the
+   mark's own width, so this needs no extra width math. */
+.brand {
+  left: 50%;
+  transform: translateX(calc(-50% + var(--nav-logo-shift)));
 }
 
 /* Dark once the solid white bar snaps in, and likewise while the mobile menu
@@ -29,27 +25,21 @@
   color: var(--black);
 }
 
-@media (max-width: 900px) {
-  .brand {
-    left: 20px;
-  }
+/* The bar lifts to z-index 10 while the menu is open (Nav.module.css), the
+   same as this mark, and comes later in the DOM — once it's solid
+   paper-white it would paint over the logo. Stay one above it. */
+:global(html[data-menu-open]) .brand {
+  z-index: 11;
 }
 
-/* On a phone the mark is drawn at 171.9 × 39 (Figma "iPhone 17 - 14", node
-   3154:1591) — the same artwork, ratio held, just larger. It gives a little
-   back on phones narrower than ~392px so a filled cart chip and CLOSE still
-   fit beside it (212px = both 16px page pads, the chip, CLOSE and the gaps).
-
-   The bar's height is deliberately untouched: --nav-clearance is a fixed
-   80.5px every page's top padding is built on, and .brandSlot sets the bar's
-   content height at 33px. The mark is centred on that slot's midline (30px
-   down) instead, overhanging it by 3px top and bottom. */
+/* Phones: a smaller mark (--nav-logo-w, globals.css), centred on the bar's
+   30px midline and nudged by --nav-logo-shift so the space to MENU and the
+   space to the cart label are equal. The bar's height is untouched:
+   --nav-clearance is fixed and .brandSlot sets the content height at 33px. */
 @media (max-width: 700px) {
   .brand {
-    --brand-w: min(171.9px, 100vw - 212px);
-    left: var(--page-pad);
-    width: var(--brand-w);
-    height: calc(var(--brand-w) * 39 / 171.9);
-    top: calc(30px - var(--brand-w) * 39 / 171.9 / 2);
+    width: var(--nav-logo-w);
+    height: calc(var(--nav-logo-w) * 33 / 145.41);
+    top: calc(30px - var(--nav-logo-w) * 33 / 145.41 / 2);
   }
 }

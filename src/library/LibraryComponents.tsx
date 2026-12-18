@@ -211,7 +211,7 @@ function CartSpecimen() {
       name="Cart button"
       source="order/CartButton.tsx"
       tokens={["--black", "--paper-white"]}
-      notes="The nav's cart chip, shown here in its solid-bar colourway. Over a photo hero it is paper white until the bar turns solid. On phones it hides while the order is empty."
+      notes="The nav's cart chip, shown here in its solid-bar colourway. Over a photo hero it is paper white until the bar turns solid. On phones and tablets it is plain CART (n) text with no box, matching MENU."
     >
       <Stage state="Solid bar (live count)">
         <CartButton solid />
