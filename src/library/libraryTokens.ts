@@ -26,7 +26,7 @@ export const TYPE_SCALE: TypeStyle[] = [
   { name: "Label 16", size: "16px", weight: 400, tracking: "0.02em", upper: true, sample: "Film · Video · Passport · FAQ", use: "Nav links, buttons, section labels (the most used size)" },
   { name: "Body 16", size: "16px", weight: 400, tracking: "0.01em", sample: "Answers to the questions we hear most, from film processing and prints to passport photos.", use: "Paragraphs, FAQ answers" },
   { name: "Small 14", size: "14px", weight: 400, tracking: "0.02em", upper: true, sample: "35mm · 120 · Disposable", use: "Option chips, meta rows" },
-  { name: "Caption 12", size: "12px", weight: 400, tracking: "0.08em", upper: true, sample: "Photo — Nichols archive", use: "Credits, fine print, DX edge codes" },
+  { name: "Caption 12", size: "12px", weight: 400, tracking: "0.08em", upper: true, sample: "Photo — Nichols archive", use: "Credits, fine print" },
 ];
 
 export const EASINGS = [

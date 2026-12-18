@@ -486,11 +486,6 @@
   padding-top: 4px;
 }
 
-.dxRow {
-  display: flex;
-  gap: 24px;
-}
-
 .jumpRow {
   display: flex;
   flex-wrap: wrap;

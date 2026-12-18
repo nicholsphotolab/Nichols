@@ -17,7 +17,6 @@ import {
   Stepper,
 } from "@/components/configurator/ConfiguratorControls";
 import MoreProducts from "@/components/configurator/MoreProducts";
-import DxEdgeCode from "@/components/DxEdgeCode";
 import PageHero from "@/components/page/PageHero";
 import ProcessSteps from "@/components/page/ProcessSteps";
 import ProductGrid from "@/components/page/ProductGrid";
@@ -220,24 +219,6 @@ function CartSpecimen() {
   );
 }
 
-function DxSpecimen() {
-  return (
-    <Specimen
-      name="DX edge code"
-      source="components/DxEdgeCode.tsx"
-      tokens={["--paper-white"]}
-      notes="The barcode printed along a film strip's edge, drawn from the stock name and frame number. Used on the film hero's phone strip."
-    >
-      <Stage state="Portra 400, frames 12 and 13" dark>
-        <div className={styles.dxRow}>
-          <DxEdgeCode stock="Portra 400" frame={12} />
-          <DxEdgeCode stock="Portra 400" frame={13} />
-        </div>
-      </Stage>
-    </Specimen>
-  );
-}
-
 function AccordionSpecimen() {
   return (
     <Specimen
@@ -306,7 +287,6 @@ export function ComponentsTab() {
         <FormatSpecimen />
         <CheckSpecimen />
         <RowLabelSpecimen />
-        <DxSpecimen />
       </div>
       <div className={styles.sectionSpecimens}>
       <Specimen
