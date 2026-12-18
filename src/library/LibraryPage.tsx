@@ -28,7 +28,6 @@ const TABS: TabDef[] = [
   { id: "order", label: "Order", title: "Order", intro: "The cart, the printable order sheet and the added-to-order band." },
   { id: "home", label: "Home", title: "Home", intro: "The home page hero and intro.", files: ["home/Hero.module.css", "home/HomeIntro.module.css"] },
   { id: "components", label: "Components", title: "Components", intro: "Shared pieces used across pages: controls, layout and page sections." },
-  { id: "roes", label: "ROES", title: "ROES", intro: "The ROES test page and its add-ons.", files: ["roes/RoesTestPage.module.css", "roes/addons.module.css"] },
   { id: "unused", label: "Unused", title: "Unused", intro: "Components on no page today, kept as a record in case they come back." },
 ];
 

@@ -12,7 +12,6 @@ import VideoCategoryPage from "@/video/VideoCategoryPage";
 import QuotePage from "@/quote/QuotePage";
 import FaqPage from "@/faq/FaqPage";
 import PassportPage from "@/passport/PassportPage";
-import RoesTestPage from "@/roes/RoesTestPage";
 import LibraryPage from "@/library/LibraryPage";
 import PrintsPage from "@/prints/PrintsPage";
 import AboutPage from "@/about/AboutPage";
@@ -70,7 +69,6 @@ export default function App() {
         <Route path="/quote" element={<QuotePage />} />
         <Route path="/faq" element={<FaqPage />} />
         <Route path="/passport" element={<PassportPage />} />
-        <Route path="/roes-test" element={<RoesTestPage />} />
         <Route path="/library" element={<LibraryPage />} />
         <Route path="/prints" element={<PrintsPage />} />
         <Route path="/about" element={<AboutPage />} />
