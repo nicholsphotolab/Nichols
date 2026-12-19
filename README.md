@@ -73,3 +73,40 @@ the configurator, the cart and the cross-sell strip all read from it.
 
 ## Notes
 - Nav brand + links use `mix-blend-mode: difference` so they invert against whatever scrolls beneath. The CTA stays solid red.
+
+## TODO
+
+### Home hero "Drop a file to start" (Inflight design E2): check ROES can do it
+
+The design: the home page hero says "Drop your photos. We print them." and has
+a drop box (plus a "choose files" link). Once photos are dropped it shows
+"N photos ready" and a **Pick sizes →** button that carries on into the order.
+Before building it, confirm our ROES ordering system
+(`roesweb.com`, config `NicholsRW`) can support it.
+
+What it needs:
+
+1. **Hand-off into ROES.** Photos dropped or chosen on our home page have to
+   arrive in a ROES order already loaded, so **Pick sizes →** opens ROES with
+   them in it. That needs one of: a ROES API or upload endpoint, a link that
+   can carry image URLs into a new order, or a ROES upload step we can embed
+   on our page.
+2. **Somewhere to put the files.** The site is static, with no server. If ROES
+   can't take the files straight from the browser, they need temporary
+   storage (ROES's server or our own) and links passed on to ROES.
+3. **File rules.** Which types ROES accepts (JPG, TIFF, PNG?), how large, and
+   how many per order, so the drop box can say so and refuse the rest.
+4. **Phones.** There's no drag and drop on a phone, so "choose files" has to
+   do the same job.
+5. **Privacy.** Customers' photos would pass through our page before ROES; we
+   need to say where they go.
+
+Questions for ROES:
+
+- Is there an API or a URL that starts an order with photos already in it?
+- Can its upload step be embedded on another site?
+- Does ROES Web already have drag and drop of its own?
+
+Fallback if none of these work: keep the look, but the drop box and "choose
+files" just open ROES's own upload step in a new tab, with no photos carried
+over.
