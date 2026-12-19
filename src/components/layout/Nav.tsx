@@ -1,6 +1,5 @@
 import Link from "@/components/SmartLink";
 import { NAV_ITEMS, ORDER_URL } from "@/lib/site";
-import CartButton from "@/order/CartButton";
 import MobileMenu from "./MobileMenu";
 import NavBar from "./NavBar";
 import styles from "./Nav.module.css";
@@ -33,7 +32,7 @@ export default function Nav({
           the MENU control MobileMenu.tsx renders as a fixed element, opening
           a full-screen panel (MENU is hidden above 900px). */}
       {/* First in source so MENU — the bar's left-most control where it shows —
-          comes before the cart and ORDER PRINTS in tab order, matching how the
+          comes before ORDER PRINTS in tab order, matching how the
           bar reads. Stacking is set by explicit z-indexes, not source order. */}
       <MobileMenu activeHref={activeHref} />
 
@@ -62,8 +61,6 @@ export default function Nav({
           order prints
           <span className={styles.ctaArrow} aria-hidden="true">↗</span>
         </Link>
-
-        <CartButton solid={solid} />
       </NavBar>
     </>
   );

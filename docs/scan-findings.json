@@ -1,12 +1,23 @@
 [
   {
-    "id": "06b8p-sec",
+    "id": "06dic-sec",
     "file": ".env.local",
     "line": 1,
-    "line_hash": "6737899ae89c",
-    "context_hash": "6737899ae89c",
+    "line_hash": "101f66a846d1",
+    "context_hash": "f17bc63ab393",
     "rule_id": "generic-api-key",
     "matched_text": "VITE_ROES_****",
+    "in_comment": false,
+    "status": "pending"
+  },
+  {
+    "id": "06ekl-sec",
+    "file": ".env.local",
+    "line": 2,
+    "line_hash": "65a623c98af9",
+    "context_hash": "f17bc63ab393",
+    "rule_id": "generic-api-key",
+    "matched_text": "ROES_PREVIOUS_****",
     "in_comment": false,
     "status": "pending"
   }

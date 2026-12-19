@@ -1,23 +1,21 @@
 // FilmOrbitHero.tsx
 // The film page hero: the FILM wordmark, its description and a "View Pricing"
 // button on paper-white, with every distinct film photo the lab has circling
-// them on three concentric ellipses (approved prototype:
+// them on three concentric rings (approved prototype:
 // docs/prototypes/film-orbit/index.html). Replaces the old full-bleed
 // slideshow.
 //
 // The photos are decorative (aria-hidden, empty alt). Frames are positioned
 // from script, so they only exist after mount — the prerendered HTML carries
-// the heading, description and button and no frames. All
+// the heading, description and pricing link and no frames. All
 // browser-only calls (matchMedia, ResizeObserver, canvas, document.fonts,
 // requestAnimationFrame) live inside effects.
 //
-// Layout: each ring has its own radius (fractions of the stage), frame size
-// (the frame's long edge, in "u" = 1% of min(width, 1.4 × height)), speed
+// Layout: each ring has its own radius, frame size
+// (desktop units or pixels at a 390px phone width), speed
 // (degrees per second, negative = counter-clockwise) and starting phase.
 // Photos are dealt round-robin across rings and spaced evenly on each.
-// Phones (PHONE_QUERY) get wider, taller rings with bigger frames that run
-// partly off-screen; above the phone breakpoint no frame is ever smaller than
-// it is on a phone at its widest (700px wide → u = 7).
+// Phone frames scale with the stage width. Desktop sizing is independent.
 //
 // The description's font size is computed so its widest line spans exactly
 // from the painted edge of the F to the painted edge of the M (canvas text
@@ -26,25 +24,16 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { withBasePath } from "@/lib/basePath";
-import { PHONE_QUERY, prefersReducedMotion } from "@/lib/media";
+import { PHONE_QUERY } from "@/lib/media";
 import { ORBIT_RINGS, type OrbitPhoto } from "./orbitPhotos";
 import styles from "./FilmOrbitHero.module.css";
 
-type Ring = { rx: number; ry: number; size: number; speed: number; phase: number };
-
-// Inner and outer rings run clockwise, the middle one counter-clockwise.
-const DESKTOP_RINGS: Ring[] = [
-  { rx: 0.37, ry: 0.35, size: 10, speed: 5, phase: 0 },
-  { rx: 0.47, ry: 0.44, size: 12.5, speed: -3.5, phase: 20 },
-  { rx: 0.6, ry: 0.56, size: 15, speed: 2.5, phase: 45 },
+// Desktop circles share the copy center. Phone ellipses use stage fractions.
+const RINGS = [
+  { gap: 0, rx: 0.52, ry: 0.3, size: 10, baseline: 133, speed: 5, phase: 0 },
+  { gap: 180, rx: 0.66, ry: 0.4, size: 12.5, baseline: 168, speed: -3.5, phase: 20 },
+  { gap: 220, rx: 0.82, ry: 0.49, size: 15, baseline: 203, speed: 2.5, phase: 45 },
 ];
-const PHONE_RINGS: Ring[] = [
-  { rx: 0.52, ry: 0.3, size: 19, speed: 5, phase: 0 },
-  { rx: 0.66, ry: 0.4, size: 24, speed: -3.5, phase: 20 },
-  { rx: 0.82, ry: 0.49, size: 29, speed: 2.5, phase: 45 },
-];
-// u at 700px wide: the widest a phone stage gets.
-const PHONE_MAX_U = 7;
 
 const DESCRIPTION = [
   "We carefully develop your film the way it",
@@ -64,7 +53,7 @@ function dealFrames(photos: OrbitPhoto[]): Frame[] {
   return photos.map((photo, i) => {
     const ring = i % ORBIT_RINGS;
     const k = placed[ring]++;
-    return { photo, ring, angle0: DESKTOP_RINGS[ring].phase + (360 / counts[ring]) * k };
+    return { photo, ring, angle0: RINGS[ring].phase + (360 / counts[ring]) * k };
   });
 }
 
@@ -72,7 +61,7 @@ export default function FilmOrbitHero({ photos }: { photos: OrbitPhoto[] }) {
   // False in the prerendered HTML and on the first client render, so both
   // match; frames mount once the browser is there to position them.
   const [mounted, setMounted] = useState(false);
-  const [running, setRunning] = useState(true);
+  const [running, setRunning] = useState(false);
 
   const frames = useMemo(() => dealFrames(photos), [photos]);
 
@@ -86,15 +75,10 @@ export default function FilmOrbitHero({ photos }: { photos: OrbitPhoto[] }) {
   const drawRef = useRef<() => void>(() => {});
 
   useEffect(() => {
-    setMounted(true);
-    // Reduced motion keeps the photos still.
-    if (prefersReducedMotion()) setRunning(false);
-
-    // Honor a change of that setting while the page is open.
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onChange = () => {
-      if (mq.matches) setRunning(false);
-    };
+    const onChange = () => setRunning(!mq.matches);
+    onChange();
+    setMounted(true);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
@@ -102,47 +86,73 @@ export default function FilmOrbitHero({ photos }: { photos: OrbitPhoto[] }) {
   // Size and position the frames for the current stage.
   useEffect(() => {
     const stage = stageRef.current;
-    if (!mounted || !stage) return;
+    const copy = titleRef.current?.parentElement;
+    if (!mounted || !stage || !copy) return;
+    const content = Array.from(copy.children);
 
     const phoneMq = window.matchMedia(PHONE_QUERY);
-    let W = 0;
-    let H = 0;
+    let cx = 0;
+    let cy = 0;
+    const paths = RINGS.map(() => ({ rx: 0, ry: 0 }));
     const geom = frames.map(() => ({ w: 0, h: 0 }));
 
     const draw = () => {
-      const rings = phoneMq.matches ? PHONE_RINGS : DESKTOP_RINGS;
       const t = timeRef.current;
       frames.forEach((f, i) => {
         const el = frameEls.current[i];
         if (!el) return;
-        const r = rings[f.ring];
+        const r = RINGS[f.ring];
         const a = ((f.angle0 + r.speed * t) * Math.PI) / 180;
-        const x = W / 2 + Math.cos(a) * r.rx * W - geom[i].w / 2;
-        const y = H / 2 + Math.sin(a) * r.ry * H - geom[i].h / 2;
+        const x = cx + Math.cos(a) * paths[f.ring].rx - geom[i].w / 2;
+        const y = cy + Math.sin(a) * paths[f.ring].ry - geom[i].h / 2;
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
       });
     };
     drawRef.current = draw;
 
     const layout = () => {
-      W = stage.clientWidth;
-      H = stage.clientHeight;
+      const W = stage.clientWidth;
+      const H = stage.clientHeight;
+      cx = W / 2;
+      cy = H / 2;
+      let clearance = 0;
+      if (!phoneMq.matches) {
+        // Exclude the wrapper's horizontal padding from the protected circle.
+        const origin = stage.getBoundingClientRect();
+        const boxes = content.map((el) => el.getBoundingClientRect());
+        const left = Math.min(...boxes.map((b) => b.left));
+        const right = Math.max(...boxes.map((b) => b.right));
+        const top = Math.min(...boxes.map((b) => b.top));
+        const bottom = Math.max(...boxes.map((b) => b.bottom));
+        cx = (left + right) / 2 - origin.left;
+        cy = (top + bottom) / 2 - origin.top;
+        clearance = Math.hypot(right - left, bottom - top) / 2 + 40;
+      }
+      const halfDiagonals = RINGS.map(() => 0);
       const u = Math.min(W, H * 1.4) / 100;
       const phone = phoneMq.matches;
-      const rings = phone ? PHONE_RINGS : DESKTOP_RINGS;
       frames.forEach((f, i) => {
         const el = frameEls.current[i];
         if (!el) return;
-        // Above the phone breakpoint a frame never shrinks below its phone size.
-        const floor = phone ? 0 : PHONE_RINGS[f.ring].size * PHONE_MAX_U;
-        const long = Math.max(rings[f.ring].size * u, floor);
+        const { baseline, size } = RINGS[f.ring];
+        const long = phone
+          ? 0.9 * baseline * (W / 390)
+          : 1.25 * Math.max(size * u, baseline);
         const ar = f.photo.width / f.photo.height;
         const w = ar >= 1 ? long : long * ar;
         const h = ar >= 1 ? long / ar : long;
         geom[i] = { w, h };
+        halfDiagonals[f.ring] = Math.max(halfDiagonals[f.ring], Math.hypot(w, h) / 2);
         el.style.width = `${w}px`;
         el.style.height = `${h}px`;
         el.dataset.ready = "true";
+      });
+      let radius = 0;
+      RINGS.forEach((ring, i) => {
+        radius = Math.max(radius + ring.gap, clearance + halfDiagonals[i]);
+        paths[i] = phone
+          ? { rx: ring.rx * W, ry: ring.ry * H }
+          : { rx: radius, ry: radius };
       });
       draw();
     };
@@ -150,6 +160,7 @@ export default function FilmOrbitHero({ photos }: { photos: OrbitPhoto[] }) {
     layout();
     const observer = new ResizeObserver(layout);
     observer.observe(stage);
+    content.forEach((el) => observer.observe(el));
     phoneMq.addEventListener("change", layout);
     return () => {
       observer.disconnect();

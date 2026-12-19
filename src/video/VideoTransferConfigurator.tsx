@@ -1,16 +1,7 @@
 // VideoTransferConfigurator.tsx
 // Interactive price estimator for video & audio transfers, rendered by
 // VideoCategoryPage for /video/:category. Picking a format (or reel size) and
-// an output medium recomputes an itemized estimate; "Add to order" snapshots
-// the selection into the same cart the film configurator writes to.
-//
-// The page frame — gallery column, header, estimate, add button, toast,
-// explainer modal, cross-sell — is ConfiguratorLayout, shared with film. The
-// gallery leads with the format's PRODUCT SHOT slot (or a solid placeholder
-// while that photography doesn't exist), then silent sample clips of digitized
-// footage that autoplay muted like moving photographs; their poster frames
-// double as the thumbnails. The output is billed once per order (one USB holds
-// the whole transfer) — see videoPricing.ts.
+// an output medium recomputes an itemized estimate.
 
 import { useEffect, useState } from "react";
 import { FormatThumbs, Pills } from "@/components/configurator/ConfiguratorControls";
@@ -126,11 +117,6 @@ export default function VideoTransferConfigurator({ slug }: { slug: string }) {
       breakdown={videoEstimate(category, option, output)}
       notice="Final price is confirmed when your order is dropped off."
       family={slug}
-      itemNoun="Item"
-      onAdd={() => ({
-        line: { kind: "video", slug, option, output, qty: 1 },
-        image: selected?.image ?? null,
-      })}
     />
   );
 }

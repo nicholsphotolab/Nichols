@@ -2,17 +2,16 @@
 
 Owner: Engineering
 Status: planned
-Last verified: 2026-12-11
+Last verified: 2026-12-19
 review-evidence-source: events.jsonl
 
 review-policy-reprepare-required: false
-
 wave-id: `06ccz roes-test-page`
 Title: Roes Test Page
 
 ## Objective
 
-<Describe the shared outcome of the admitted specs in 1–3 sentences: who benefits, what observably improves, and the material boundaries. This text is displayed in the dashboard wave card.>
+The maintainer can evaluate the Nichols test catalog on `/roes-test` by switching products, inspecting cart payloads and checking how the editor fits the site's design. Keep the evaluation isolated from other pages and exclude uploads, checkout and payment.
 
 ## Specs
 
@@ -24,11 +23,11 @@ Spec Status: `planned`
 - Coordinator: <wave coordinator>
 - Write-owning roles: <roles selected during Prepare wave>
 - Requested review lanes: none
-- Required review lanes: none
+- Required review lanes: code-reviewer
 
 ## Wave Summary
 
-<Describe the purpose and scope of this wave in 1–3 sentences.>
+Verify the existing ROES prototype against the test catalog, including keyboard controls, event handling and stylesheet cleanup. Record the findings to inform the embedding decision.
 
 ## Watchpoints
 
@@ -50,7 +49,7 @@ Spec Status: `planned`
 | Signoff | Phase | State | Why | Next action |
 | --- | --- | --- | --- | --- |
 | council-readiness | readiness | pending | no current executed approval | record approval evidence for council-readiness |
-| council-delivery | delivery | pending | no current executed approval | record approval evidence for council-delivery |
+| code-reviewer | delivery | pending | no current executed approval | record approval evidence for code-reviewer |
 | operator-signoff | delivery | pending | no current executed approval | record approval evidence for operator-signoff |
 <!-- wave:review-status end -->
 
@@ -70,10 +69,9 @@ Estimated context avoided uses whole eligible text-file, workflow-prompt and der
 
 | Stage | Tool calls | Estimated context avoided |
 | --- | ---: | ---: |
-| plan | 8 | 81 |
-| **Total** | **8** | **81** |
+| credit_history_unavailable | 0 | 0 |
 
-<!-- wave:context-efficiency-state {"generation":6,"measurement_status":"healthy","pending":false,"schema_version":1,"stages":{"plan":{"calls":8,"content_source_credit":1406,"derived_artifact_credit":981,"direct_net":81,"estimated_tokens_saved":81,"matched_pair_residual":0,"paired_evaluation_count":0,"request_debit":74,"response_debit":3665,"source_credit_count":1,"source_credit_drop_count":0,"structural_source_credit":0,"workflow_prompt_credit":1433}},"store_instance_id":"1bfb3b59bf0743f499c50606486f8be3","totals":{"calls":8,"content_source_credit":1406,"derived_artifact_credit":981,"direct_net":81,"estimated_tokens_saved":81,"matched_pair_residual":0,"paired_evaluation_count":0,"request_debit":74,"response_debit":3665,"source_credit_count":1,"source_credit_drop_count":0,"structural_source_credit":0,"workflow_prompt_credit":1433},"wave_id":"06ccz roes-test-page"} -->
+<!-- wave:context-efficiency-state {"generation":2,"measurement_status":"credit_history_unavailable","pending":false,"schema_version":1,"stages":{"plan":{"calls":2,"content_source_credit":0,"derived_artifact_credit":0,"direct_net":-4027,"estimated_tokens_saved":0,"matched_pair_residual":0,"paired_evaluation_count":0,"request_debit":18,"response_debit":4009,"source_credit_count":0,"source_credit_drop_count":0,"structural_source_credit":0,"workflow_prompt_credit":0}},"store_instance_id":"75692532b3ca4439b2039cf0db2ed004","totals":{"calls":2,"content_source_credit":0,"derived_artifact_credit":0,"direct_net":-4027,"estimated_tokens_saved":0,"matched_pair_residual":0,"paired_evaluation_count":0,"request_debit":18,"response_debit":4009,"source_credit_count":0,"source_credit_drop_count":0,"structural_source_credit":0,"workflow_prompt_credit":0},"wave_id":"06ccz roes-test-page"} -->
 <!-- wave:context-efficiency end -->
 
 <!-- wave:exploration-avoided begin -->

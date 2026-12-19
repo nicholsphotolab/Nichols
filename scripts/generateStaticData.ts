@@ -241,8 +241,8 @@ export async function generateStaticData(): Promise<void> {
   const galleries = Object.fromEntries(
     Object.entries(STOCKS).map(([slug, stock]) => [slug, galleryFor(slug, stock)])
   );
-  writeIfChanged(path.join(OUT_DIR, "filmGalleries.json"), JSON.stringify(galleries, null, 2));
-
+  // Keep both published manifests unchanged if an orbit image fails to resize.
   const orbit = await buildOrbitPhotos();
+  writeIfChanged(path.join(OUT_DIR, "filmGalleries.json"), JSON.stringify(galleries, null, 2));
   writeIfChanged(path.join(OUT_DIR, "filmOrbitPhotos.json"), JSON.stringify(orbit, null, 2));
 }

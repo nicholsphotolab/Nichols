@@ -1,8 +1,8 @@
 # Wave Record
 
 Owner: Engineering
-Status: implementing
-Last verified: 2026-12-11
+Status: paused
+Last verified: 2026-12-19
 review-evidence-source: events.jsonl
 
 review-policy-reprepare-required: false
@@ -16,7 +16,7 @@ Visitors to the /film page, on phones and desktops, see every distinct film phot
 ## Specs
 
 Spec ID: `06awh-enh film-orbit-hero`
-Spec Status: `planned`
+Spec Status: `active`
 
 ## Participants
 
@@ -45,9 +45,10 @@ One change: `06awh-enh film-orbit-hero` ports the approved prototype (`docs/prot
 <!-- wave:finding-synthesis begin -->
 | Current finding | Disposition | Open block | Repair | Approval recheck |
 | --- | --- | --- | --- | --- |
-| — | — | — | — | — |
+| bw-spacing | do_now | no | completed | code-reviewer |
+| gallery-publish | do_now | no | completed | architecture-reviewer |
 
-*Machine review state — 0 findings; current: do_now 0, maybe_later 0, dont_do_later 0, not_issue 0*
+*Machine review state — 2 findings; current: do_now 2, maybe_later 0, dont_do_later 0, not_issue 0*
 <!-- wave:finding-synthesis end -->
 
 ## Review Evidence
@@ -55,15 +56,15 @@ One change: `06awh-enh film-orbit-hero` ports the approved prototype (`docs/prot
 <!-- wave:review-status begin -->
 | Signoff | Phase | State | Why | Next action |
 | --- | --- | --- | --- | --- |
-| council-readiness | readiness | approved | council-chair approved readiness after every affected repair (local account: keatonhacking) | none |
-| council-delivery | delivery | pending | no current executed approval | record approval evidence for council-delivery |
-| code-reviewer | readiness | approved | code-reviewer approved readiness after every affected repair (local account: keatonhacking) | none |
-| code-reviewer | delivery | pending | no current executed approval | record approval evidence for code-reviewer |
-| architecture-reviewer | readiness | approved | architecture-reviewer approved readiness after every affected repair (local account: keatonhacking) | none |
-| architecture-reviewer | delivery | pending | no current executed approval | record approval evidence for architecture-reviewer |
-| docs-contract-reviewer | readiness | approved | docs-contract-reviewer approved readiness after every affected repair (local account: keatonhacking) | none |
-| docs-contract-reviewer | delivery | pending | no current executed approval | record approval evidence for docs-contract-reviewer |
-| operator-signoff | delivery | pending | no current executed approval | record approval evidence for operator-signoff |
+| council-readiness | readiness | approved | council-chair approved readiness after every affected repair (local account: repri) | none |
+| council-delivery | delivery | approved | council-chair approved delivery after every affected repair (not receipt-bound) (local account: repri) | none |
+| code-reviewer | readiness | approved | code-reviewer approved readiness after every affected repair (local account: repri) | none |
+| code-reviewer | delivery | approved | code-reviewer approved delivery after every affected repair (not receipt-bound) (local account: repri) | none |
+| architecture-reviewer | readiness | approved | architecture-reviewer approved readiness after every affected repair (local account: repri) | none |
+| architecture-reviewer | delivery | approved | architecture-reviewer approved delivery after every affected repair (not receipt-bound) (local account: repri) | none |
+| docs-contract-reviewer | readiness | approved | docs-contract-reviewer approved readiness after every affected repair (local account: repri) | none |
+| docs-contract-reviewer | delivery | approved | docs-contract-reviewer approved delivery after every affected repair (not receipt-bound) (local account: repri) | none |
+| operator-signoff | delivery | withheld | repaired findings require fresh approval: bw-spacing, gallery-publish | record a fresh independent approval for operator-signoff |
 <!-- wave:review-status end -->
 
 - operator-signoff: <approved when operator confirms closure>
@@ -74,6 +75,12 @@ One change: `06awh-enh film-orbit-hero` ports the approved prototype (`docs/prot
 
 ## Review Checkpoints
 
+### Current delivery assessment
+
+2026-12-19: Intent outcome: partial. The operator approved circular desktop orbits and smaller mobile photos in Safari. The clean run produced 25 resized copies and the pricing link is prerendered. Independent code and architecture checks confirmed the repaired spacing and failed gallery publication cases. The code reviewer confirmed partial intent. The operator deferred precise ABC Areal verification. Deployment and hydration evidence remain incomplete.
+
+Delivery council uses the standard primer with red-team and rotating architecture-reviewer. The challenge covers duplicate assets, corrupt files and animation callbacks after unmount. The original failing controls and successful repairs are in the typed evidence. Both seats agreed to retain ordered publication over an atomic generation switch for the tested resize failures. The chair approved the repairs with partial intent. Required AC-1, AC-2, AC-4, AC-6, AC-10 and AC-12 passed independent reconciliation. AC-8 was then confirmed in isolation. AC-5, AC-7 and AC-11 need further evidence. Important AC-9 passed and AC-3 has a documented operator deferral.
+
 ## Context Efficiency
 
 <!-- wave:context-efficiency begin -->
@@ -82,12 +89,9 @@ Estimated context avoided uses whole eligible text-file, workflow-prompt and der
 
 | Stage | Tool calls | Estimated context avoided |
 | --- | ---: | ---: |
-| plan | 65 | 24,158 |
-| implement | 30 | 0 |
-| review | 1 | 0 |
-| **Total** | **96** | **24,158** |
+| credit_history_unavailable | 0 | 0 |
 
-<!-- wave:context-efficiency-state {"generation":65,"measurement_status":"healthy","pending":false,"schema_version":1,"stages":{"implement":{"calls":30,"content_source_credit":0,"derived_artifact_credit":0,"direct_net":-3344,"estimated_tokens_saved":0,"matched_pair_residual":0,"paired_evaluation_count":0,"request_debit":779,"response_debit":7331,"source_credit_count":0,"source_credit_drop_count":0,"structural_source_credit":0,"workflow_prompt_credit":4766},"plan":{"calls":65,"content_source_credit":41210,"derived_artifact_credit":33824,"direct_net":24158,"estimated_tokens_saved":24158,"matched_pair_residual":0,"paired_evaluation_count":0,"request_debit":2496,"response_debit":53389,"source_credit_count":15,"source_credit_drop_count":0,"structural_source_credit":0,"workflow_prompt_credit":5009},"review":{"calls":1,"content_source_credit":0,"derived_artifact_credit":0,"direct_net":-2711,"estimated_tokens_saved":0,"matched_pair_residual":0,"paired_evaluation_count":0,"request_debit":10,"response_debit":2701,"source_credit_count":0,"source_credit_drop_count":0,"structural_source_credit":0,"workflow_prompt_credit":0}},"store_instance_id":"1bfb3b59bf0743f499c50606486f8be3","totals":{"calls":96,"content_source_credit":41210,"derived_artifact_credit":33824,"direct_net":18103,"estimated_tokens_saved":24158,"matched_pair_residual":0,"paired_evaluation_count":0,"request_debit":3285,"response_debit":63421,"source_credit_count":15,"source_credit_drop_count":0,"structural_source_credit":0,"workflow_prompt_credit":9775},"wave_id":"06bt5 film-orbit-hero"} -->
+<!-- wave:context-efficiency-state {"generation":132,"measurement_status":"credit_history_unavailable","pending":false,"schema_version":1,"stages":{"implement":{"calls":69,"content_source_credit":100885,"derived_artifact_credit":1052,"direct_net":-63562,"estimated_tokens_saved":0,"matched_pair_residual":0,"paired_evaluation_count":0,"request_debit":2960,"response_debit":162539,"source_credit_count":27,"source_credit_drop_count":0,"structural_source_credit":0,"workflow_prompt_credit":0},"plan":{"calls":282,"content_source_credit":488598,"derived_artifact_credit":2850,"direct_net":-63166,"estimated_tokens_saved":0,"matched_pair_residual":0,"paired_evaluation_count":0,"request_debit":18071,"response_debit":547271,"source_credit_count":89,"source_credit_drop_count":0,"structural_source_credit":0,"workflow_prompt_credit":10728},"review":{"calls":16,"content_source_credit":5629,"derived_artifact_credit":0,"direct_net":-45201,"estimated_tokens_saved":0,"matched_pair_residual":0,"paired_evaluation_count":0,"request_debit":163,"response_debit":50667,"source_credit_count":4,"source_credit_drop_count":0,"structural_source_credit":0,"workflow_prompt_credit":0}},"store_instance_id":"75692532b3ca4439b2039cf0db2ed004","totals":{"calls":367,"content_source_credit":595112,"derived_artifact_credit":3902,"direct_net":-171929,"estimated_tokens_saved":0,"matched_pair_residual":0,"paired_evaluation_count":0,"request_debit":21194,"response_debit":760477,"source_credit_count":120,"source_credit_drop_count":0,"structural_source_credit":0,"workflow_prompt_credit":10728},"wave_id":"06bt5 film-orbit-hero"} -->
 <!-- wave:context-efficiency end -->
 
 <!-- wave:exploration-avoided begin -->

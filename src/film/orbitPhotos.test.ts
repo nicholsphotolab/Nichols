@@ -91,6 +91,18 @@ test("no two black-and-white photos are list-adjacent or ring neighbours (incl. 
   }
 });
 
+test("feasible B&W counts stay separated even when equal spacing aligns with a ring", () => {
+  for (const [total, count] of [[12, 4], [25, 7], [25, 12], [15, 6]]) {
+    const files = Array.from({ length: total }, (_, i) => file(i < count ? `bw/${i}.webp` : `${i}.webp`));
+    const out = pickOrbitPhotos(files);
+    assert.deepEqual(pickOrbitPhotos([...files].reverse()), out);
+    assert.deepEqual(new Set(out), new Set(files));
+    const bw = out.map((f) => isBlackAndWhite(f.path));
+    for (let i = 1; i < total; i++) assert.ok(!(bw[i - 1] && bw[i]));
+    for (const [a, b] of ringNeighbours(total)) assert.ok(!(bw[a] && bw[b]), `${total}: ${a}, ${b}`);
+  }
+});
+
 test("order is deterministic whatever the input order", () => {
   const set = realisticSet();
   const reversed = [...set].reverse();

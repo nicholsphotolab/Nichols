@@ -2,11 +2,19 @@
 
 Owner: Engineering
 Status: active
-Last verified: 2026-12-17
+Last verified: 2026-12-19
 
-No paused work.
+Film Orbit Hero (`06bt5`) is paused by operator request to prioritize the ROES Chrome extension. Resume delivery review in the roes-handoff checkout. The operator approved both Safari layouts and deferred ABC Areal. Independent reviewers confirmed the photo-spacing and gallery-publication repairs. The readiness checks and repair reviews ran before the paused wave was formally reopened for review. All changes remain uncommitted.
+
+Keep AC-5, AC-7 and AC-11 open until the remaining browser, timing and deployment checks are verified or explicitly deferred. The dev server must be stopped before a build. Keep the separate site-rebuild checkout in sync before relying on these results there. Operator signoff and closure remain pending.
+
+Proposed memory for future checks: verify decoded image dimensions and response type on cold starts. Vite returned HTML with HTTP 200 for every orbit image until restart.
 
 ## Operator waivers
+
+- The operator waived readiness only for removing the main-site cart and
+  displaying live, plain-text film and video estimates. The ROES print cart
+  and checkout are outside this waiver.
 
 - 2026-12-04: the operator waived the stage gate (spec, wave, readiness) for two
   fixes only: (1) the ABC Areal font change (licensed WOFF2, preload, old TTF out
@@ -67,3 +75,8 @@ No paused work.
   LibraryPage.module.css), and "DX edge codes" dropped from the Caption 12
   use note (libraryTokens.ts). `DxEdgeCode.tsx` and `src/lib/dxCode.ts` are
   left in place, now unused. No other changes are covered.
+
+## Current Session
+
+**Active wave:** `06bt5`
+The next wave is `06ccz roes-test-page`, in preparation.

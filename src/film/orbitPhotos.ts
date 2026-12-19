@@ -68,7 +68,22 @@ export function pickOrbitPhotos(files: PhotoFile[]): PhotoFile[] {
 
   // B&W photos go at evenly spaced slots (centred in their share of the
   // list); colour photos fill the rest in path order.
-  const bwSlots = new Set(bw.map((_, k) => Math.floor(((k + 0.5) * total) / bw.length)));
+  let bwSlots = new Set(bw.map((_, k) => Math.floor(((k + 0.5) * total) / bw.length)));
+  const wraps = (i: number) => i >= ORBIT_RINGS && i + ORBIT_RINGS >= total;
+  if ([...bwSlots].some((i) => bwSlots.has(i - 1) || bwSlots.has(i - ORBIT_RINGS)
+      || (wraps(i) && bwSlots.has(i % ORBIT_RINGS)))) {
+    // Every second slot alternates on each three-stride ring too. Drop the
+    // closing slot of an odd ring if its first slot was selected. This fills
+    // each ring to its non-neighbour capacity without list adjacency.
+    const safe: number[] = [];
+    for (let i = 0; i < total; i += 2) {
+      if (wraps(i) && (i % ORBIT_RINGS) % 2 === 0) continue;
+      safe.push(i);
+    }
+    if (safe.length >= bw.length) {
+      bwSlots = new Set(bw.map((_, k) => safe[Math.floor(((k + 0.5) * safe.length) / bw.length)]));
+    }
+  }
   const out: PhotoFile[] = [];
   let b = 0;
   let c = 0;

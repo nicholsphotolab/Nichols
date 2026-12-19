@@ -37,7 +37,8 @@ import { STOCKS } from "@/film/filmStocksData";
 import { DEFAULT_CREDIT, creditFor } from "@/film/photoCredits";
 import AddedToOrder from "@/order/AddedToOrder";
 import CartButton from "@/order/CartButton";
-import { useOrder } from "@/order/OrderProvider";
+import CartDrawer from "@/order/CartDrawer";
+import OrderProvider, { useOrder } from "@/order/OrderProvider";
 import styles from "./LibraryPage.module.css";
 
 const C41 = STOCKS["c-41"];
@@ -374,10 +375,13 @@ export function ComponentsTab() {
 
 export function OrderTab() {
   return (
-    <div className={styles.specimens}>
-      <CartSpecimen />
-      <OrderSpecimens />
-    </div>
+    <OrderProvider>
+      <div className={styles.specimens}>
+        <CartSpecimen />
+        <OrderSpecimens />
+      </div>
+      <CartDrawer />
+    </OrderProvider>
   );
 }
 

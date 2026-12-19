@@ -2,13 +2,7 @@
 // Interactive pricing panel for a single film stock (C-41, B&W, or E-6),
 // rendered by FilmStockPage for /film/:stock. Selecting format, output, scan
 // type, exposure and sheet size recomputes an itemized estimate; push/pull and
-// half frame sit behind a "More Options" disclosure. "Add to order" snapshots
-// the selection into the shared cart.
-//
-// The page frame — gallery column, header, estimate, add button, toast,
-// explainer modal, cross-sell — is ConfiguratorLayout, shared with the video
-// estimator. Pricing maths and display labels live in filmPricing.ts, shared
-// with the cart and the printable order form.
+// half frame sit behind a "More Options" disclosure.
 
 import { useEffect, useState } from "react";
 import {
@@ -323,7 +317,7 @@ export default function FilmStockConfigurator({
                   onStep={(d) => setPushPullSel((v) => clampPushPull(v + d))}
                   label="Stops of push or pull"
                   // Signed, so +1 and −1 can't be misread as the same
-                  // instruction at a glance. Shared with the cart's stepper.
+                  // instruction at a glance.
                   format={pushPullShort}
                 />
               </CheckRow>
@@ -335,26 +329,6 @@ export default function FilmStockConfigurator({
       notice="Final price will be calculated when film is finished developing and scanning."
       infoCopy={FILM_INFO_COPY}
       family={slug}
-      itemNoun="Roll"
-      // Always one roll: a second identical roll is another click, and the
-      // cart's stepper is where a quantity gets raised after the fact. Every
-      // field is already resolved against what this combination offers, so a
-      // roll can't be stored asking for a half-frame scan of a sheet of 4x5.
-      onAdd={() => ({
-        line: {
-          kind: "film",
-          slug,
-          size,
-          output,
-          exp,
-          sheetSize,
-          scanType,
-          pushPull,
-          halfFrame,
-          qty: 1,
-        },
-        image: productShot,
-      })}
     />
   );
 }
